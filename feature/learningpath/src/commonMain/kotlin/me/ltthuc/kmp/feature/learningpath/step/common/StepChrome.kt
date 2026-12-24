@@ -119,7 +119,8 @@ internal fun StepHeader(
                 Spacer(Modifier.weight(1f))
             }
         }
-        if (showBanner) SharedBannerAd()
+        // Padding goes on the banner itself, so the gap disappears with it (Remove ads owned).
+        if (showBanner) SharedBannerAd(Modifier.padding(bottom = BANNER_BOTTOM_GAP_DP.dp))
         if (showGuideRow) {
             Row(
                 modifier = Modifier
@@ -574,3 +575,9 @@ internal fun StepContinueButton(
         }
     }
 }
+
+/**
+ * Space under the banner, so a child reaching for the speaker button doesn't hit the ad. The
+ * button is 48dp and its [PulseRings] grow to 1.9x, reaching ~22dp above it.
+ */
+private const val BANNER_BOTTOM_GAP_DP = 24

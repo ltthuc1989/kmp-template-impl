@@ -38,7 +38,6 @@ val appModule = module {
                 BuildKonfig.ADMOB_ANDROID_INTERSTITIAL_AD_UNIT_ID,
                 AdMobTestIds.INTERSTITIAL,
             ),
-            adMobRewardedAdUnitId = adUnit(BuildKonfig.ADMOB_ANDROID_REWARDED_AD_UNIT_ID, AdMobTestIds.REWARDED),
         )
     }
 

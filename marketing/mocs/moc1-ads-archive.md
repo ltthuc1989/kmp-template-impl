@@ -1,10 +1,10 @@
 # Mốc 1 — Ad Code Archive (for Mốc 2 restoration)
 
 > **Đã khôi phục 2026-10-18 trên nhánh `ads`.** Phạm vi: chỉ AdMob, chỉ banner 320x50 ở
-> Home / LessonMap / UnitSelection; interstitial + rewarded có code nhưng chưa gắn màn nào;
+> Home / LessonMap / UnitSelection; interstitial gắn ở AppNavHost (luật: `interstitialTriggered`); rewarded đã bỏ 2026-12-24;
 > KHÔNG khôi phục App Open ad (Families). Debug/billing luôn dùng ID test; release bị
 > `checkAdmobReleaseIds` chặn nếu thiếu `ADMOB_ANDROID_APP_ID`, `ADMOB_ANDROID_BANNER_AD_UNIT_ID`,
-> `ADMOB_ANDROID_INTERSTITIAL_AD_UNIT_ID`, `ADMOB_ANDROID_REWARDED_AD_UNIT_ID` trong local.properties.
+> `ADMOB_ANDROID_INTERSTITIAL_AD_UNIT_ID` trong local.properties.
 > Manifest gỡ AD_ID + ADSERVICES_AD_ID/TOPICS/ATTRIBUTION. Phần dưới là ghi chép gốc.
 
 Date: 2026-05-30

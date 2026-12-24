@@ -30,7 +30,6 @@ val admobReleaseKeys = listOf(
     "ADMOB_ANDROID_APP_ID",
     "ADMOB_ANDROID_BANNER_AD_UNIT_ID",
     "ADMOB_ANDROID_INTERSTITIAL_AD_UNIT_ID",
-    "ADMOB_ANDROID_REWARDED_AD_UNIT_ID",
 )
 
 android {
@@ -199,7 +198,6 @@ buildkonfig {
         // Để trống = dùng ID test (xem AppModule). Chỉ bản release mới đọc các giá trị này.
         setField("ADMOB_ANDROID_BANNER_AD_UNIT_ID")
         setField("ADMOB_ANDROID_INTERSTITIAL_AD_UNIT_ID")
-        setField("ADMOB_ANDROID_REWARDED_AD_UNIT_ID")
 
         // Root of the downloadable content tree, served straight off Cloud Storage. Paths under
         // it are `<hash>/<logical path>` and never change once published, so any host works —

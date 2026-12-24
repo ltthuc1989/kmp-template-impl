@@ -7,7 +7,7 @@ package me.ltthuc.kmp.core.model
  *   must be online. Everything is skipped for `AppSetting.hasPrivilege` (bought Remove ads,
  *   or developer mode).
  *
- * Read by BottomBannerAd, InterstitialAdController, RewardedSkipLauncher, MainActivity (SDK
+ * Read by BottomBannerAd, InterstitialAdController, MainActivity (SDK
  * init), the internet gate in GrabeeApp, and the Settings Remove ads section.
  */
 const val MONETIZATION_ENABLED = true
