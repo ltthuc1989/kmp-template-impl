@@ -29,9 +29,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.collections.immutable.toImmutableList
-import kotlinx.collections.immutable.toImmutableMap
-import kotlinx.collections.immutable.toImmutableSet
 import me.ltthuc.kmp.core.model.MONETIZATION_ENABLED
 import me.ltthuc.kmp.core.resource.Res
 import me.ltthuc.kmp.core.resource.common_cancel
@@ -52,7 +49,7 @@ import me.ltthuc.kmp.feature.setting.components.SettingDeveloperModeDialog
 import me.ltthuc.kmp.feature.setting.components.SettingTopAppBar
 import me.ltthuc.kmp.feature.setting.components.section.SettingGeneralSection
 import me.ltthuc.kmp.feature.setting.components.section.SettingOthersSection
-import me.ltthuc.kmp.feature.setting.components.section.SettingParentControlSection
+import me.ltthuc.kmp.feature.setting.components.section.SettingRemoveAdsSection
 import me.ltthuc.kmp.feature.setting.components.section.SettingSupportSection
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -71,16 +68,15 @@ internal fun SettingScreen(
     val navBackStack = LocalNavBackStack.current
     val uriHandler = LocalUriHandler.current
     val setting by viewModel.setting.collectAsStateWithLifecycle()
-    val levels by viewModel.levels.collectAsStateWithLifecycle()
-    val levelPrices by viewModel.levelPrices.collectAsStateWithLifecycle()
+    val removeAdsPrice by viewModel.removeAdsPrice.collectAsStateWithLifecycle()
     val shareMessage = stringResource(Res.string.setting_share_message)
 
     val appConfig = LocalAppConfig.current
     val unlockResult by viewModel.unlockResult.collectAsStateWithLifecycle()
 
     // Hidden reviewer unlock: REVIEWER_UNLOCK_TAPS quick taps on the version line open the PIN
-    // prompt. Google Play's App access declaration needs some way in to the paid units, and the
-    // app has no accounts to hand out. See ReviewerUnlock.kt.
+    // prompt. Google Play's App access declaration needs some way in to the Remove ads
+    // experience, and the app has no accounts to hand out. See ReviewerUnlock.kt.
     var versionTaps by remember { mutableIntStateOf(0) }
     var lastVersionTap by remember { mutableStateOf<TimeMark?>(null) }
     var showUnlockPin by remember { mutableStateOf(false) }
@@ -124,19 +120,23 @@ internal fun SettingScreen(
                     )
                 }
 
-                if ((MONETIZATION_ENABLED || setting.developerMode) && levels.isNotEmpty()) {
+                if (MONETIZATION_ENABLED || setting.developerMode) {
                     item {
-                        SettingParentControlSection(
+                        SettingRemoveAdsSection(
                             modifier = Modifier.fillMaxWidth(),
-                            // Every shipped level is sellable here — the view model already drops
-                            // the ones whose content has not landed yet ("Coming soon").
-                            levels = levels.toImmutableList(),
-                            ownedLevelIds = setting.ownedLevelIds.toImmutableSet(),
-                            levelPrices = levelPrices.toImmutableMap(),
-                            onBuy = { levelId ->
-                                // Parent already decided here → one gate (kid-safe), then buy directly
-                                // (store payment sheet). No intermediate paywall / second unlock.
-                                pendingParentAction = { viewModel.purchaseLevel(levelId) }
+                            owned = setting.plusMode,
+                            price = removeAdsPrice,
+                            onBuy = {
+                                // One gate (kid-safe), then the paywall — already gated, so its
+                                // Buy button opens the store sheet without asking again.
+                                pendingParentAction = {
+                                    navBackStack.add(
+                                        Destination.Paywall(
+                                            source = Destination.Paywall.Source.SETTINGS,
+                                            gatedAlready = true,
+                                        ),
+                                    )
+                                }
                             },
                             onRestore = viewModel::restorePurchases,
                         )
@@ -166,7 +166,7 @@ internal fun SettingScreen(
                             onMemoryMatchPreviewClicked = {
                                 navBackStack.add(Destination.Learning.MemoryMatchPreview)
                             },
-                            onUnlockAllLevelsClicked = viewModel::unlockAllLevelsAsPurchased,
+                            onGrantRemoveAdsClicked = viewModel::grantRemoveAds,
                             onResetPurchasesClicked = viewModel::resetPurchases,
                             onDeleteDownloadsClicked = viewModel::deleteDownloadedContent,
                         )
@@ -222,7 +222,7 @@ internal fun SettingScreen(
             SettingDeveloperModeDialog(
                 onPinAccepted = {
                     showUnlockPin = false
-                    viewModel.unlockAllLevelsAsPurchased()
+                    viewModel.grantRemoveAds()
                 },
                 onDismissRequest = { showUnlockPin = false },
                 // A store reviewer following the App access instructions lands here. The stock
@@ -230,7 +230,7 @@ internal fun SettingScreen(
                 // as a warning they broke something.
                 title = "Reviewer access",
                 description = "Enter the PIN from the Play Console App access instructions " +
-                    "to open every paid level.",
+                    "to use the app as a Remove ads buyer (no ads, works offline).",
             )
         }
 
@@ -359,15 +359,9 @@ private fun UnlockResultDialog(
     val title: String
     val body: String
     when (outcome) {
-        is ReviewerUnlockOutcome.Unlocked -> {
+        ReviewerUnlockOutcome.Unlocked -> {
             title = "Unlocked"
-            body = "All ${outcome.levelIds.size} levels are now open, exactly as after a purchase."
-        }
-
-        ReviewerUnlockOutcome.NoLevelsLoaded -> {
-            title = "Not unlocked"
-            body = "The lesson list has not finished loading. Leave Settings, wait a moment, " +
-                "then try again."
+            body = "Ads are off and the app works offline, exactly as after buying Remove ads."
         }
     }
 

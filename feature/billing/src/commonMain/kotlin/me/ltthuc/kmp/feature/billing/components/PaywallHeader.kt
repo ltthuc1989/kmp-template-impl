@@ -20,15 +20,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import me.ltthuc.kmp.core.resource.Res
-import me.ltthuc.kmp.core.resource.paywall_subtitle
-import me.ltthuc.kmp.core.resource.paywall_subtitle_all
-import me.ltthuc.kmp.core.resource.paywall_title
+import me.ltthuc.kmp.core.resource.paywall_remove_ads_subtitle
+import me.ltthuc.kmp.core.resource.paywall_remove_ads_title
 import org.jetbrains.compose.resources.stringResource
 
-/** [levelName] is the level being sold ("Level 2: Short Vowels"); null when no single level is. */
 @Composable
 internal fun PaywallHeader(
-    levelName: String?,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -60,20 +57,14 @@ internal fun PaywallHeader(
 
         Text(
             modifier = Modifier.padding(top = 8.dp),
-            text = stringResource(Res.string.paywall_title),
+            text = stringResource(Res.string.paywall_remove_ads_title),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
         )
 
         Text(
-            // Named after the level the parent tapped — this line used to be fixed copy that said
-            // "Level 1" whichever level was being sold.
-            text = if (levelName != null) {
-                stringResource(Res.string.paywall_subtitle, levelName)
-            } else {
-                stringResource(Res.string.paywall_subtitle_all)
-            },
+            text = stringResource(Res.string.paywall_remove_ads_subtitle),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,

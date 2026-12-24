@@ -19,6 +19,20 @@ val localProperties = Properties().apply {
     }
 }
 
+fun localValue(name: String): String? =
+    (localProperties.getProperty(name) ?: System.getenv(name))?.takeIf { it.isNotBlank() }
+
+// ID ứng dụng test công khai của Google (https://developers.google.com/admob/android/test-ads).
+// ID đơn vị quảng cáo test nằm trong AdMobTestIds (core:model) vì chọn test/thật ở runtime.
+val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
+
+val admobReleaseKeys = listOf(
+    "ADMOB_ANDROID_APP_ID",
+    "ADMOB_ANDROID_BANNER_AD_UNIT_ID",
+    "ADMOB_ANDROID_INTERSTITIAL_AD_UNIT_ID",
+    "ADMOB_ANDROID_REWARDED_AD_UNIT_ID",
+)
+
 android {
     namespace = "me.ltthuc.kmp"
 
@@ -81,7 +95,16 @@ android {
                 }
             }
 
-            if (it.buildType == "release") {
+            // Chỉ release dùng ID AdMob thật. Debug/billing luôn dùng ID test của Google:
+            // tự bấm vào quảng cáo thật trên máy dev là AdMob khoá tài khoản.
+            // Thiếu ID thật thì release bị chặn ở checkAdmobReleaseIds bên dưới.
+            val isRelease = it.buildType == "release"
+            it.manifestPlaceholders.put(
+                "ADMOB_ANDROID_APP_ID",
+                if (isRelease) localValue("ADMOB_ANDROID_APP_ID") ?: admobTestAppId else admobTestAppId,
+            )
+
+            if (isRelease) {
                 it.packaging.resources.excludes.add("META-INF/**")
             }
         }
@@ -96,6 +119,22 @@ tasks.register<Exec>("installAndLaunchDebug") {
     // -e = target the running emulator only (ignore physical USB devices)
     commandLine(adbPath, "-e", "shell", "am", "start", "-n", "com.beely.phonicskids.debug/me.ltthuc.kmp.MainActivity")
 }
+
+// Chặn bản release thiếu ID AdMob thật. Không chặn lúc cấu hình vì sẽ làm hỏng cả debug.
+val checkAdmobReleaseIds by tasks.registering {
+    group = "verification"
+    description = "Fail the release build when real AdMob IDs are missing from local.properties."
+    val missing = admobReleaseKeys.filter { localValue(it) == null }
+    doLast {
+        if (missing.isNotEmpty()) {
+            throw GradleException(
+                "Bản release thiếu ID AdMob thật: ${missing.joinToString()}. " +
+                    "Thêm vào local.properties (hoặc biến môi trường) rồi build lại.",
+            )
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(checkAdmobReleaseIds) }
 
 kotlin {
     sourceSets {
@@ -115,6 +154,9 @@ kotlin {
             implementation(project(":feature:learningpath"))
             implementation(project(":feature:onboarding"))
             implementation(project(":feature:review"))
+
+            // BackHandler for the internet gate, which must swallow back presses.
+            implementation(libs.compose.ui.backhandler)
         }
 
         androidMain.dependencies {
@@ -153,6 +195,11 @@ buildkonfig {
         setField("DEVELOPER_PIN", "070689")
         setField("PURCHASE_ANDROID_API_KEY")
         setField("PURCHASE_IOS_API_KEY")
+
+        // Để trống = dùng ID test (xem AppModule). Chỉ bản release mới đọc các giá trị này.
+        setField("ADMOB_ANDROID_BANNER_AD_UNIT_ID")
+        setField("ADMOB_ANDROID_INTERSTITIAL_AD_UNIT_ID")
+        setField("ADMOB_ANDROID_REWARDED_AD_UNIT_ID")
 
         // Root of the downloadable content tree, served straight off Cloud Storage. Paths under
         // it are `<hash>/<logical path>` and never change once published, so any host works —

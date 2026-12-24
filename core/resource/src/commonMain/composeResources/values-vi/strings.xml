@@ -381,4 +381,13 @@
     <string name="update_ready_title">Đã có bản mới</string>
     <string name="update_ready_message">Khởi động lại để dùng bài học mới.</string>
     <string name="update_ready_action">Khởi động lại</string>
+    <!-- Bỏ quảng cáo (sản phẩm duy nhất) + cổng cần internet -->
+    <string name="paywall_remove_ads_title">Bỏ quảng cáo</string>
+    <string name="paywall_remove_ads_subtitle">Mọi bài học vẫn miễn phí. Mua một lần để bé học không quảng cáo.</string>
+    <string name="paywall_buy_remove_ads">Bỏ quảng cáo — %1$s</string>
+    <string name="setting_remove_ads_title">Bỏ quảng cáo</string>
+    <string name="setting_remove_ads_buy">Bỏ quảng cáo</string>
+    <string name="setting_remove_ads_owned">Đã bỏ quảng cáo</string>
+    <string name="no_internet_title">Cần kết nối internet</string>
+    <string name="no_internet_offline_hint">Mua gói “Bỏ quảng cáo” trong Cài đặt để dùng app khi không có mạng.</string>
 </resources>

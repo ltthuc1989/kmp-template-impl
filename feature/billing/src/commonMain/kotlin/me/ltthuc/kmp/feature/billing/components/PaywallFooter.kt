@@ -18,13 +18,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import me.ltthuc.kmp.core.resource.Res
+import me.ltthuc.kmp.core.resource.paywall_buy_remove_ads
 import me.ltthuc.kmp.core.resource.paywall_restore
-import me.ltthuc.kmp.core.resource.paywall_subscribe
 import me.ltthuc.kmp.core.resource.paywall_trial_note
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun PaywallFooter(
+    priceString: String,
     isLoading: Boolean,
     onPurchaseClicked: () -> Unit,
     onRestoreClicked: () -> Unit,
@@ -60,7 +61,7 @@ internal fun PaywallFooter(
                 )
             } else {
                 Text(
-                    text = stringResource(Res.string.paywall_subscribe),
+                    text = stringResource(Res.string.paywall_buy_remove_ads, priceString),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )

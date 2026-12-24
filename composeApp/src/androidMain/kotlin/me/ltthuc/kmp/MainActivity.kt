@@ -8,22 +8,30 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.dialogs.init
+import me.ltthuc.kmp.ads.AdsInitializer
 import me.ltthuc.kmp.core.common.share.AndroidActivityHolder
+import me.ltthuc.kmp.core.model.MONETIZATION_ENABLED
 import me.ltthuc.kmp.core.model.Theme
+import me.ltthuc.kmp.core.ui.ads.InterstitialAdController
+import me.ltthuc.kmp.core.ui.review.AppReviewPrompter
 import me.ltthuc.kmp.core.ui.theme.shouldUseDarkTheme
 import me.ltthuc.kmp.update.InAppUpdateController
 import me.ltthuc.kmp.update.UpdateReadyBanner
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class MainActivity : ComponentActivity() {
 
     private val viewModel by viewModel<MainViewModel>()
+    private val interstitials: InterstitialAdController by inject()
+    private val reviewPrompter: AppReviewPrompter by inject()
 
     // Built here rather than injected: it registers an activity result launcher, which
     // ComponentActivity only accepts before the activity is STARTED, and it observes this
@@ -34,9 +42,11 @@ class MainActivity : ComponentActivity() {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         inAppUpdate = InAppUpdateController(this)
+        if (MONETIZATION_ENABLED) AdsInitializer.configureKidsSafe()
+        reviewPrompter.install()
         enableEdgeToEdge()
         setContent {
-            val userData by viewModel.setting.collectAsStateWithLifecycle(null)
+            val userData by viewModel.setting.collectAsStateWithLifecycle()
             val isSystemInDarkTheme = shouldUseDarkTheme(userData?.theme ?: Theme.System)
 
             val lightScrim = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
@@ -53,6 +63,10 @@ class MainActivity : ComponentActivity() {
             val updateReady by inAppUpdate.readyToInstall.collectAsStateWithLifecycle()
 
             userData?.let {
+                // Waits for the setting so parents who already bought a level never load the SDK.
+                if (MONETIZATION_ENABLED && !it.hasPrivilege) {
+                    LaunchedEffect(Unit) { initAdsSdk() }
+                }
                 GrabeeApp(
                     modifier = Modifier.fillMaxSize(),
                     setting = it,
@@ -69,6 +83,12 @@ class MainActivity : ComponentActivity() {
         }
 
         FileKit.init(this)
+    }
+
+    private fun initAdsSdk() {
+        if (viewModel.isAdsSdkInitialized.value) return
+        AdsInitializer.initialize(this) { interstitials.preload() }
+        viewModel.setAdsSdkInitialized()
     }
 
     override fun onResume() {

@@ -12,10 +12,8 @@ import me.ltthuc.kmp.core.datasource.db.dao.LearningProgressDao
 import me.ltthuc.kmp.core.datasource.db.dao.LevelDao
 import me.ltthuc.kmp.core.datasource.db.dao.PhonicsLessonDao
 import me.ltthuc.kmp.core.datasource.db.dao.UnitDao
-import me.ltthuc.kmp.core.model.FREE_UNITS_PER_LEVEL
 import me.ltthuc.kmp.core.model.LessonCard
 import me.ltthuc.kmp.core.model.LessonStatus
-import me.ltthuc.kmp.core.model.MONETIZATION_ENABLED
 import me.ltthuc.kmp.core.model.PhonicsLesson
 import me.ltthuc.kmp.core.model.PhonicsUnit
 import me.ltthuc.kmp.core.model.UnitCard
@@ -117,7 +115,6 @@ class UnitRepository(
                     signals = signals,
                     activeUnitId = progress?.activeUnitId,
                     developerMode = setting.developerMode,
-                    levelOwned = levelAccess.canOpenPaidUnits(setting, levelId),
                     levelOpenedFully = levelAccess.isOpenedFully(setting, levelId),
                 )
             }
@@ -150,29 +147,20 @@ class UnitRepository(
         signals: List<UnitSignal>,
         activeUnitId: String?,
         developerMode: Boolean,
-        levelOwned: Boolean,
         levelOpenedFully: Boolean,
     ): List<UnitCard> {
         val sorted = signals.sortedBy { it.unit.orderIndex }
-        // Two independent gates compose here:
-        //   • sequential  — a unit unlocks only when the previous one is completed
-        //   • paywall     — paid units (orderIndex >= FREE_UNITS_PER_LEVEL) require owning the level
-        //
-        // The first FREE_UNITS_PER_LEVEL unit(s) are free samples → sequential only, never paywalled.
-        // For paid units: not owned (with monetization on) → PremiumLocked (paywall wins the display).
-        // Owned + parent "open all" (levelOpenedFully) → drop the sequential gate. Owned otherwise →
-        // still sequential (buying removes the paywall, not the pedagogy). Developer mode forces every
-        // unit to Completed so QA can jump to any lesson/Story via the LessonSelectorSheet.
+        // Only one gate: sequential progress — a unit unlocks when the previous one is completed.
+        // There is no payment gate (all content is free; Remove ads only removes ads).
+        // Parent "open all" (levelOpenedFully) drops the sequential gate. Developer mode forces
+        // every unit to Completed so QA can jump to any lesson/Story via the LessonSelectorSheet.
         return sorted.mapIndexed { index, signal ->
             val status = decideUnitStatus(
-                index = index,
                 isActive = signal.unit.id == activeUnitId,
                 isCompleted = signal.completionCount > 0,
                 prevCompleted = index == 0 || sorted[index - 1].completionCount > 0,
                 developerMode = developerMode,
-                levelOwned = levelOwned,
                 levelOpenedFully = levelOpenedFully,
-                monetizationEnabled = MONETIZATION_ENABLED,
             )
             UnitCard(
                 unit = signal.unit,
@@ -190,21 +178,13 @@ class UnitRepository(
     )
 }
 
-/**
- * Pure per-unit gating decision (extracted for unit testing). [monetizationEnabled] is a parameter
- * — not the global const — so tests can exercise the paywall path. See the two-gate model in
- * [UnitRepository] for the rationale.
- */
+/** Pure per-unit gating decision (extracted for unit testing). */
 internal fun decideUnitStatus(
-    index: Int,
     isActive: Boolean,
     isCompleted: Boolean,
     prevCompleted: Boolean,
     developerMode: Boolean,
-    levelOwned: Boolean,
     levelOpenedFully: Boolean,
-    monetizationEnabled: Boolean,
-    freeUnitsPerLevel: Int = FREE_UNITS_PER_LEVEL,
 ): UnitStatus {
     val sequential = when {
         isCompleted -> UnitStatus.Completed
@@ -214,8 +194,6 @@ internal fun decideUnitStatus(
     }
     return when {
         developerMode -> UnitStatus.Completed
-        index < freeUnitsPerLevel -> sequential
-        !levelOwned && monetizationEnabled -> UnitStatus.PremiumLocked
         levelOpenedFully -> if (isCompleted) UnitStatus.Completed else UnitStatus.Unlocked
         else -> sequential
     }

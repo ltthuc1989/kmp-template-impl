@@ -50,7 +50,7 @@ internal fun SettingOthersSection(
     onLetterGuideDebugClicked: () -> Unit,
     onBubblePopPreviewClicked: () -> Unit,
     onMemoryMatchPreviewClicked: () -> Unit,
-    onUnlockAllLevelsClicked: () -> Unit,
+    onGrantRemoveAdsClicked: () -> Unit,
     onResetPurchasesClicked: () -> Unit,
     onDeleteDownloadsClicked: () -> Unit,
     modifier: Modifier = Modifier,
@@ -121,13 +121,13 @@ internal fun SettingOthersSection(
                 // switch developer mode off afterwards to walk the real flow.
                 SettingTextItem(
                     modifier = Modifier.fillMaxWidth(),
-                    title = "Unlock all levels (as purchased)",
+                    title = "Grant Remove ads (as purchased)",
                     description = "Dev: own every level while every other rule still applies",
-                    onClick = onUnlockAllLevelsClicked,
+                    onClick = onGrantRemoveAdsClicked,
                 )
                 SettingTextItem(
                     modifier = Modifier.fillMaxWidth(),
-                    title = "Reset purchases",
+                    title = "Reset Remove ads purchase",
                     description = "Dev: forget owned levels so the paywall shows again",
                     onClick = onResetPurchasesClicked,
                 )

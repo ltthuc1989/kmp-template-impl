@@ -4,8 +4,7 @@ import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
 
 /**
- * Billing/ownership state. Per-level model uses one-time purchases, so there is no expiry/renewal —
- * `Premium` simply carries the set of owned level ids (derived from active RevenueCat entitlements).
+ * Billing/ownership state. Remove ads is a one-time purchase, so there is no expiry/renewal.
  */
 @Stable
 @Serializable
@@ -14,19 +13,14 @@ sealed interface SubscriptionState {
     @Serializable
     data object Loading : SubscriptionState
 
-    /** No active purchase. */
+    /** Has not bought Remove ads. */
     @Serializable
     data object Free : SubscriptionState
 
-    /** Owns at least one level (or the bundle → all five). */
+    /** Owns Remove ads. */
     @Serializable
-    data class Premium(
-        override val ownedLevelIds: Set<String>,
-    ) : SubscriptionState
+    data object Premium : SubscriptionState
 
     val isPremium: Boolean
         get() = this is Premium
-
-    val ownedLevelIds: Set<String>
-        get() = emptySet()
 }

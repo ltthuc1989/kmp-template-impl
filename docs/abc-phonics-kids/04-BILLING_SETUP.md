@@ -22,40 +22,35 @@ Thay bảng này khi copy sang app khác.
 | Hạng mục | Giá trị |
 |---|---|
 | Package name | `com.beely.phonicskids` |
-| Mô hình giá | Mua đứt từng level, **one-time non-consumable** |
-| Product ID | `phonics_level_1` … `phonics_level_5`, bundle: Android **`phonics_all_level`** (không có `s` — tạo nhầm 2026-10-03, Play không cho đổi/dùng lại ID) · iOS `phonics_all_levels` |
-| Entitlement ID | `level_1` … `level_5` |
-| Curriculum level ID | `L1` … `L5` |
-| Enum trong code | `core/billing/.../model/SubscriptionPlan.kt` |
+| Mô hình giá | **Một sản phẩm duy nhất: "Remove ads"**, one-time non-consumable (từ 2026-10-18). Mọi nội dung miễn phí cho tất cả, kèm quảng cáo; người chưa mua phải online mới dùng app |
+| Product ID | `phonics_remove_ads` (Android = iOS) |
+| Entitlement ID | `remove_ads` |
+| Enum trong code | `core/billing/.../model/SubscriptionPlan.kt` → `REMOVE_ADS` |
+| Lưu quyền sở hữu | `AppSetting.plusMode` (DataStore). Đồng bộ lúc mở app qua `BillingRepository.verifySubscriptionStatus()`, chỉ ghi khi store trả lời được |
 | API key đọc từ | `local.properties` → `PURCHASE_ANDROID_API_KEY` (qua BuildKonfig) |
 
-### Checklist ship một level mới
+> **Mô hình cũ đã bỏ** (chưa ai mua): `phonics_level_1…5`, bundle `phonics_all_level`,
+> entitlement `level_1…5`, 2 unit miễn phí mỗi level, paywall theo level. Trên dashboard:
+> deactivate 6 product cũ trên Play, gỡ package cũ khỏi offering, xoá entitlement `level_n`.
 
-Ví dụ Level 3.
+### Checklist dựng Remove ads (làm một lần)
 
-**Billing** — 4 bước ở 4 màn hình khác nhau, chi tiết ở [Phần B](#phần-b--tạo-một-sản-phẩm-lặp-lại-cho-mỗi-level):
+**Billing** — 4 bước ở 4 màn hình khác nhau, chi tiết ở [Phần B](#phần-b--tạo-một-sản-phẩm):
 
-1. Play Console → In-app products → `phonics_level_3` → **Activate**
-2. RevenueCat → Products → import `phonics_level_3` → **Non-consumable**
-3. RevenueCat → Entitlements → `level_3` → attach `phonics_level_3`
-4. RevenueCat → Offerings → offering đang **Current** → + New Package → attach `phonics_level_3`
+1. Play Console → In-app products → tạo `phonics_remove_ads`, đặt giá → **Activate**
+2. RevenueCat → Products → import `phonics_remove_ads` → **Non-consumable**
+3. RevenueCat → Entitlements → tạo `remove_ads` → attach `phonics_remove_ads`
+4. RevenueCat → Offerings → offering đang **Current** → + New Package → attach `phonics_remove_ads`
 
-**Code** — đúng một dòng, nhưng quên là hỏng sạch:
+**Ship level mới** không còn đụng tới billing: level mới tự miễn phí cho mọi người. Chỉ còn một dòng
+code (cổng "đã ra nội dung chưa", không phải cổng tiền):
 
 ```kotlin
 // core/repository/.../LevelRepository.kt
-private val LAUNCHED_PREMIUM_LEVELS = setOf("L2", "L3")   // ← thêm "L3"
+private val LAUNCHED_PREMIUM_LEVELS = setOf("L2", "L3")   // ← thêm level mới
 ```
 
-L3–L5 đều `isPremium = true` trong curriculum.json. Thiếu dòng này thì level hiện **"Coming soon"**
-vĩnh viễn — dù content đã publish, product đã Active, entitlement đã attach, package đã vào offering.
-Người dùng không bao giờ vào tới paywall để mà mua.
-
-**Không cần làm gì thêm:**
-
-- ❌ String mới — paywall gọi tên level qua `level_name` = `"Level %1$d: %2$s"`, ghép từ curriculum.json
-- ❌ Enum mới — `SubscriptionPlan.LEVEL_3` … `LEVEL_5` đã khai sẵn
-- ❌ Destination mới — điều hướng theo `levelId`, không có màn riêng cho từng level
+Thiếu dòng này thì level hiện **"Coming soon"** vĩnh viễn dù content đã publish.
 
 ---
 
@@ -132,7 +127,10 @@ rỗng, im lặng.
 
 ---
 
-# PHẦN B — Tạo một sản phẩm, lặp lại cho mỗi level
+# PHẦN B — Tạo một sản phẩm
+
+> Ví dụ trong phần này viết thời còn bán từng level (`phonics_level_2`, `level_2`). Thay bằng
+> `phonics_remove_ads` / `remove_ads` — các bước y hệt.
 
 Bốn bước, ở **bốn màn hình khác nhau**. Làm xong bước 2 rất dễ tưởng là xong cả — đó là lỗi phổ biến
 nhất.
@@ -322,7 +320,7 @@ Mở song song level đang chạy được và level mới, đối chiếu 4 dò
 |---|---|
 | Play Console → In-app products | product = **Active** |
 | RevenueCat → Products | type = **Non-consumable** |
-| RevenueCat → Entitlements | `level_n` có attach đúng product |
+| RevenueCat → Entitlements | `remove_ads` có attach đúng product |
 | RevenueCat → Offerings → cái đang **Current** | có Package chứa product đó |
 
 Rồi chạy `adb logcat -c && adb logcat | grep -i Purchases`, mở paywall → phải hiện **đúng 1 card giá**.
@@ -337,7 +335,7 @@ Cùng entitlement, khác store:
 2. Product ID: dùng **cùng chuỗi** với Android — enum đã thiết kế vậy
    (`androidProductId == iosProductId`)
 3. RevenueCat → Apps → + New → App Store → nhập bundle ID → lấy key `appl_…`
-4. Import product → attach vào **cùng entitlement `level_n`** đã có
+4. Import product → attach vào **cùng entitlement `remove_ads`** đã có
 5. Package trong **cùng offering Current** — RevenueCat tự chọn product theo store của thiết bị
 
 Điền `PURCHASE_IOS_API_KEY` vào `local.properties` (hiện đang trống).
@@ -346,41 +344,36 @@ Cùng entitlement, khác store:
 
 # PHẦN G — Hợp đồng giữa code và dashboard
 
-Bốn định danh phải khớp, nằm ở bốn nơi:
+Ba định danh phải khớp, nằm ở ba nơi:
 
-| Định danh | Ví dụ (Level 2) | Khai ở đâu |
+| Định danh | Giá trị | Khai ở đâu |
 |---|---|---|
-| Play product ID | `phonics_level_2` | Play Console + RevenueCat Product |
-| Entitlement ID | `level_2` | RevenueCat Entitlements |
-| Curriculum level ID | `L2` | `core/resource/.../files/curriculum.json` |
-| Enum | `SubscriptionPlan.LEVEL_2` | `core/billing/.../model/SubscriptionPlan.kt` |
-
-Enum là nơi buộc cả bốn lại:
+| Product ID | `phonics_remove_ads` | Play Console (+ App Store) + RevenueCat Product |
+| Entitlement ID | `remove_ads` | RevenueCat Entitlements |
+| Enum | `SubscriptionPlan.REMOVE_ADS` | `core/billing/.../model/SubscriptionPlan.kt` |
 
 ```kotlin
-LEVEL_2("phonics_level_2", "phonics_level_2", "level_2", "L2")
-//       androidProductId   iosProductId      entitlementId  levelId
+REMOVE_ADS("phonics_remove_ads", "phonics_remove_ads", "remove_ads")
+//          androidProductId      iosProductId          entitlementId
 ```
 
 Hai luồng dùng chúng khác nhau:
 
 - **Hiện giá** — `getProducts()` khớp `storeProduct.id` == `androidProductId`
-- **Quyền sở hữu** — `updateFrom()` đọc `info.entitlements.active.keys` rồi map qua
-  `SubscriptionPlan.LEVEL_ENTITLEMENTS` (`level_n` → `Ln`)
+- **Quyền sở hữu** — `updateFrom()` đọc `info.entitlements.active.keys`; có `remove_ads` là `Premium`
 
 ```kotlin
-val owned = info.entitlements.active.keys
-    .mapNotNull { SubscriptionPlan.LEVEL_ENTITLEMENTS[it] }
-    .toSet()
-_subscriptionState.value =
-    if (owned.isEmpty()) SubscriptionState.Free else SubscriptionState.Premium(owned)
+val owns = info.entitlements.active.keys.any { it in SubscriptionPlan.ENTITLEMENTS }
+_subscriptionState.value = if (owns) SubscriptionState.Premium else SubscriptionState.Free
 ```
 
-`isPremium` chỉ là `this is Premium`, mà `Premium` chỉ sinh ra khi `owned.isNotEmpty()` — nên **không
-có entitlement là chắc chắn rơi vào nhánh fail**, không có đường nào khác.
+Rồi `BillingRepository` ghi `isPremium` vào `AppSetting.plusMode`. Phần còn lại của app chỉ đọc
+`plusMode` (qua `hasPrivilege`): banner, interstitial, cổng "cần internet". **Không** có gì về nội dung
+đọc nó — mọi level mở cho mọi người.
 
-Thêm level mới vào code: chỉ cần một dòng trong enum. `LEVEL_ENTITLEMENTS`, `allLevelIds`,
-`forLevel()` đều sinh ra từ đó.
+Bẫy offline: `refresh()` trả `false` khi không gọi được store, và `verifySubscriptionStatus()` khi đó
+**không ghi gì**. Đừng đổi thành "lỗi → Free": người đã mua mở app lúc mất mạng sẽ bị đẩy về quảng
+cáo + cổng internet.
 
 ---
 

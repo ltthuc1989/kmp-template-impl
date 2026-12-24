@@ -9,21 +9,12 @@ data class AppSetting(
     // UI language. System = follow device locale; English/Vietnamese force a specific UI language.
     val language: Language = Language.System,
     val appThemePalette: AppThemePalette,
+    // Bought "Remove ads" (the only product). Synced from the RevenueCat entitlement and
+    // persisted, so a buyer stays ad-free and ungated offline. Content never depends on it.
     val plusMode: Boolean,
     val developerMode: Boolean,
-    // Levels the user actually owns via purchase (per-level $5 or full bundle $20).
-    // Synced from RevenueCat entitlements; persisted for offline access.
-    // One of several access sources — ask LevelAccess, never this set, when deciding
-    // whether a level may be opened.
-    val ownedLevelIds: Set<String> = emptySet(),
-    // Levels a parent has chosen to open fully (skip the sequential gate). Only takes effect
-    // on levels that are also owned — it NEVER bypasses the paywall.
+    // Levels a parent has chosen to open fully (skip the sequential progress gate).
     val manualUnlockedLevelIds: Set<String> = emptySet(),
-    // Levels opened without paying — e.g. a parent-gated rewarded ad, a promo code, a referral.
-    // Nothing writes this yet; it exists so that switching monetization model later is a change
-    // to who writes the set, not a change to everything that reads "may this level be opened".
-    // Read through LevelAccess, never directly. See also [isLevelOwned] for the purchase source.
-    val adUnlockedLevelIds: Set<String> = emptySet(),
     val hasSeenOnboarding: Boolean,
     val practiceRoundMultiplier: Float = 1f,
     val showSpeakButton: Boolean = false,

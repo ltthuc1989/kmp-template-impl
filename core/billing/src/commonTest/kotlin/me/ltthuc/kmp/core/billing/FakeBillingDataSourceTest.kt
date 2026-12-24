@@ -11,50 +11,29 @@ import kotlin.test.assertTrue
 class FakeBillingDataSourceTest {
 
     @Test
-    fun buyingASingleLevelGrantsOnlyThatLevel() = runTest {
+    fun startsWithoutRemoveAds() {
+        assertFalse(FakeBillingDataSource().getCurrentSubscriptionState().isPremium)
+    }
+
+    @Test
+    fun buyingRemoveAdsMakesThePlayerPremium() = runTest {
         val ds = FakeBillingDataSource()
-
-        val result = ds.purchasePlan(SubscriptionPlan.LEVEL_2)
-
-        assertEquals(PurchaseResult.Success, result)
-        assertEquals(setOf("L2"), ds.getCurrentOwnedLevelIds())
+        assertEquals(PurchaseResult.Success, ds.purchasePlan(SubscriptionPlan.REMOVE_ADS))
         assertTrue(ds.getCurrentSubscriptionState().isPremium)
     }
 
     @Test
-    fun buyingTwoLevelsAccumulatesOwnership() = runTest {
-        val ds = FakeBillingDataSource()
-
-        ds.purchasePlan(SubscriptionPlan.LEVEL_1)
-        ds.purchasePlan(SubscriptionPlan.LEVEL_3)
-
-        assertEquals(setOf("L1", "L3"), ds.getCurrentOwnedLevelIds())
+    fun productCarriesThePlaceholderPrice() = runTest {
+        val products = FakeBillingDataSource(price = "$2.99").getProducts(listOf(SubscriptionPlan.REMOVE_ADS))
+        assertEquals("$2.99", products.single().priceString)
     }
 
+    /**
+     * The fake keeps state in memory only. Reporting a successful refresh would make the startup
+     * sync write "not bought" over a QA unlock / fake purchase persisted in AppSetting.
+     */
     @Test
-    fun buyingTheBundleGrantsAllFiveLevels() = runTest {
-        val ds = FakeBillingDataSource()
-
-        ds.purchasePlan(SubscriptionPlan.BUNDLE)
-
-        assertEquals(setOf("L1", "L2", "L3", "L4", "L5"), ds.getCurrentOwnedLevelIds())
-    }
-
-    @Test
-    fun startsWithNothingOwned() = runTest {
-        val ds = FakeBillingDataSource()
-
-        assertFalse(ds.getCurrentSubscriptionState().isPremium)
-        assertTrue(ds.getCurrentOwnedLevelIds().isEmpty())
-    }
-
-    @Test
-    fun getProductsReturnsLevelAndBundlePrices() = runTest {
-        val ds = FakeBillingDataSource(levelPrice = "$4.99", bundlePrice = "$19.99")
-
-        val products = ds.getProducts(listOf(SubscriptionPlan.LEVEL_2, SubscriptionPlan.BUNDLE))
-
-        assertEquals("$4.99", products.first { !it.isBundle }.priceString)
-        assertEquals("$19.99", products.first { it.isBundle }.priceString)
+    fun refreshNeverClaimsToHaveReachedAStore() = runTest {
+        assertFalse(FakeBillingDataSource().refresh())
     }
 }

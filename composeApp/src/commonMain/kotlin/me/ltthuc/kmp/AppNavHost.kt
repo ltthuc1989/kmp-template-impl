@@ -11,7 +11,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -21,8 +24,11 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import me.ltthuc.kmp.core.model.AppSetting
 import me.ltthuc.kmp.core.repository.AppSettingRepository
+import me.ltthuc.kmp.core.ui.ads.InterstitialAdController
+import me.ltthuc.kmp.core.ui.ads.interstitialTriggered
 import me.ltthuc.kmp.core.ui.animation.NavigationTransitions
 import me.ltthuc.kmp.core.ui.audio.rememberSilencingNavBackStack
+import me.ltthuc.kmp.core.ui.review.AppReviewPrompter
 import me.ltthuc.kmp.core.ui.screen.Destination
 import me.ltthuc.kmp.core.ui.screen.view.AppBottomNavBar
 import me.ltthuc.kmp.core.ui.screen.view.AppBottomNavTab
@@ -79,6 +85,22 @@ internal fun AppNavHost(
                     appSettingRepository.setLastScreen(AppSetting.LastScreen.LESSON_MAP, top.levelId, top.unitId)
                 else -> Unit
             }
+        }
+
+        // Full-screen ads at learning-flow transitions, decided from the same top-of-stack change
+        // so Close, system back and "lesson done" all count (rules in interstitialTriggered).
+        // `previousTop` starts null, so restoring the stack at launch never shows one.
+        val interstitials = koinInject<InterstitialAdController>()
+        var previousTop by remember { mutableStateOf<Destination?>(null) }
+        LaunchedEffect(topDestination) {
+            val to = topDestination as? Destination
+            if (interstitialTriggered(from = previousTop, to = to)) interstitials.maybeShow()
+            previousTop = to
+        }
+
+        val reviewPrompter = koinInject<AppReviewPrompter>()
+        LaunchedEffect(topDestination) {
+            reviewPrompter.onScreenChanged(topDestination as? Destination)
         }
 
         Scaffold(

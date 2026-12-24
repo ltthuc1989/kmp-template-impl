@@ -12,6 +12,9 @@ class AppSettingRepository(
 ) {
     val setting: StateFlow<AppSetting> = dataSource.setting
 
+    /** `null` until DataStore has been read — use for startup decisions. See the data source. */
+    val loadedSetting: StateFlow<AppSetting?> = dataSource.loadedSetting
+
     suspend fun initializeIdIfNeeded() = dataSource.initializeIdIfNeeded()
 
     suspend fun setId(id: String) = dataSource.setId(id)
@@ -25,17 +28,6 @@ class AppSettingRepository(
     suspend fun setPlusMode(plusMode: Boolean) = dataSource.setPlusMode(plusMode)
 
     suspend fun setDeveloperMode(developerMode: Boolean) = dataSource.setDeveloperMode(developerMode)
-
-    suspend fun setOwnedLevelIds(ids: Set<String>) = dataSource.setOwnedLevelIds(ids)
-
-    /** Dev/test helper: drop all owned levels so the paywall flow can be retried. */
-    suspend fun clearOwnedLevels() = dataSource.setOwnedLevelIds(emptySet())
-
-    suspend fun addAdUnlock(levelId: String) =
-        dataSource.setAdUnlockedLevelIds(setting.value.adUnlockedLevelIds + levelId)
-
-    suspend fun removeAdUnlock(levelId: String) =
-        dataSource.setAdUnlockedLevelIds(setting.value.adUnlockedLevelIds - levelId)
 
     suspend fun addManualUnlock(levelId: String) =
         dataSource.setManualUnlockedLevelIds(setting.value.manualUnlockedLevelIds + levelId)

@@ -230,8 +230,7 @@ private fun LevelCardRow(
         isComingSoon -> MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.35f)
         else -> MaterialTheme.colorScheme.surface
     }
-    val isPremiumRequired = (card.status as? LevelStatus.Locked)?.isPremiumRequired == true
-    val isInteractive = (!isLocked || isPremiumRequired) && !isComingSoon
+    val isInteractive = !isLocked && !isComingSoon
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(20.dp),

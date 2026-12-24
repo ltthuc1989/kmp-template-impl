@@ -10,16 +10,14 @@ import me.ltthuc.kmp.core.billing.model.SubscriptionState
 
 /**
  * In-memory billing for local testing (and unit tests). Purchases succeed instantly and grant
- * ownership without any store call: a level grants that level, the bundle grants all five.
- * Selected via [USE_FAKE_BILLING] in DEBUG builds only.
+ * Remove ads without any store call. Selected via [USE_FAKE_BILLING] in DEBUG builds only.
  *
- * The prices below are **DEBUG-ONLY placeholders** so the paywall has something to show when there
+ * The price below is a **DEBUG-ONLY placeholder** so the paywall has something to show when there
  * is no store connection. The real, localized price comes from Play Console via RevenueCat in
  * release builds (see `RevenueCatBillingDataSource`); change the real price there, not here.
  */
 class FakeBillingDataSource(
-    private val levelPrice: String = "$6.99",
-    private val bundlePrice: String = "$19.99",
+    private val price: String = "$4.99",
 ) : BillingDataSource {
     private val _subscriptionState = MutableStateFlow<SubscriptionState>(SubscriptionState.Free)
     override val subscriptionState: Flow<SubscriptionState> = _subscriptionState.asStateFlow()
@@ -27,24 +25,22 @@ class FakeBillingDataSource(
     override fun configure() = Unit
 
     override suspend fun getProducts(plans: List<SubscriptionPlan>): List<ProductInfo> = plans.map { plan ->
-        ProductInfo(plan = plan, priceString = if (plan.isBundle) bundlePrice else levelPrice)
+        ProductInfo(plan = plan, priceString = price)
     }
 
     override suspend fun purchasePlan(plan: SubscriptionPlan): PurchaseResult {
-        val granted = if (plan.isBundle) {
-            SubscriptionPlan.allLevelIds.toSet()
-        } else {
-            getCurrentOwnedLevelIds() + listOfNotNull(plan.levelId)
-        }
-        _subscriptionState.value = SubscriptionState.Premium(getCurrentOwnedLevelIds() + granted)
+        _subscriptionState.value = SubscriptionState.Premium
         return PurchaseResult.Success
     }
 
     override suspend fun restorePurchases(): PurchaseResult = PurchaseResult.Success
 
-    override suspend fun refresh() = Unit
+    /**
+     * Never "reaches a store": the in-memory state starts at Free on every launch, so reporting
+     * success would make the startup sync wipe a fake purchase / QA unlock that is persisted in
+     * AppSetting. Returning false keeps the persisted value, same as a real offline start.
+     */
+    override suspend fun refresh(): Boolean = false
 
     override fun getCurrentSubscriptionState(): SubscriptionState = _subscriptionState.value
-
-    override fun getCurrentOwnedLevelIds(): Set<String> = _subscriptionState.value.ownedLevelIds
 }

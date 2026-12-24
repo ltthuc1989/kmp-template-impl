@@ -51,6 +51,7 @@ import kotlinx.collections.immutable.ImmutableList
 import me.ltthuc.kmp.core.model.PhonicsLesson
 import me.ltthuc.kmp.core.resource.Res
 import me.ltthuc.kmp.core.resource.common_close
+import me.ltthuc.kmp.core.ui.ads.SharedBannerAd
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -65,6 +66,9 @@ import org.jetbrains.compose.resources.stringResource
  * `stepSegments` lists the canonical step indices to render. `currentStepIndex` is canonical
  * too — highlighting matches by canonical equality, and `onStepJump` receives the canonical idx.
  * Close + Next are plain icons (no circle background); Next pulses once on disabled → enabled.
+ *
+ * The shared banner ad sits right under row 1, so every step screen gets it from here. Game
+ * screens pass `showBanner = false`: AdMob advises against banners on game-play screens.
  */
 @Composable
 internal fun StepHeader(
@@ -78,6 +82,7 @@ internal fun StepHeader(
     // is redundant. Pass `true` explicitly to bring it back for a specific screen.
     showGuideText: Boolean = false,
     showSegments: Boolean = true,
+    showBanner: Boolean = true,
     guideTrailing: (@Composable () -> Unit)? = null,
 ) {
     val showGuideRow = (showGuideText && guideText.isNotEmpty()) || guideTrailing != null
@@ -114,6 +119,7 @@ internal fun StepHeader(
                 Spacer(Modifier.weight(1f))
             }
         }
+        if (showBanner) SharedBannerAd()
         if (showGuideRow) {
             Row(
                 modifier = Modifier

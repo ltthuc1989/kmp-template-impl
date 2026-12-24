@@ -16,10 +16,11 @@ fun MainViewController() = ComposeUIViewController {
     val settingRepository = koinInject<AppSettingRepository>()
     val billingRepository = koinInject<BillingRepository>()
     val contentPackRepository = koinInject<ContentPackRepository>()
-    val userData by settingRepository.setting.collectAsStateWithLifecycle(null)
+    val userData by settingRepository.loadedSetting.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
         billingRepository.configure()
+        billingRepository.verifySubscriptionStatus()
         settingRepository.initializeIdIfNeeded()
         // See MainViewModel on Android: same tidy-up after an update.
         contentPackRepository.cleanUpAfterUpdate()

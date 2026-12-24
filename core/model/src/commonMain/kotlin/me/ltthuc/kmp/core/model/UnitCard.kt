@@ -26,7 +26,4 @@ enum class UnitStatus {
 
     /** Locked because the previous unit in the level has not been completed yet (sequential gate). */
     Locked,
-
-    /** Locked because the level is paid and the user has not purchased it (paywall gate). */
-    PremiumLocked,
 }

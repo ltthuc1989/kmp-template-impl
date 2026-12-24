@@ -15,7 +15,9 @@ class MainViewModel(
     private val contentPackRepository: ContentPackRepository,
 ) : ViewModel() {
 
-    val setting = settingRepository.setting
+    // Null until DataStore is read: the splash holds until then, so nothing at startup is
+    // decided from AppSetting.DEFAULT.
+    val setting = settingRepository.loadedSetting
 
     private val _isAdsSdkInitialized = MutableStateFlow(false)
     val isAdsSdkInitialized = _isAdsSdkInitialized.asStateFlow()
@@ -23,6 +25,11 @@ class MainViewModel(
     init {
         billingRepository.configure()
 
+        viewModelScope.launch {
+            // Picks up Remove ads after a reinstall / on a new device. Keeps the saved value
+            // when the store can't be reached, so an offline buyer stays ad-free.
+            billingRepository.verifySubscriptionStatus()
+        }
         viewModelScope.launch {
             settingRepository.initializeIdIfNeeded()
             // Clears what an app update leaves behind: the pre-pack audio cache, and pack files

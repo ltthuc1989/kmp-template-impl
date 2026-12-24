@@ -12,6 +12,8 @@ class LessonProgressRepository(
 ) {
     fun observeByUnit(unitId: String): Flow<List<LessonProgressEntity>> = dao.observeByUnit(unitId)
 
+    suspend fun hasCompletedAny(): Boolean = dao.observeAll().first().isNotEmpty()
+
     @OptIn(ExperimentalTime::class)
     suspend fun markCompleted(lessonId: String, unitId: String) {
         val current = dao.observeByUnit(unitId).first().firstOrNull { it.lessonId == lessonId }

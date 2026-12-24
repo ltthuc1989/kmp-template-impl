@@ -17,6 +17,7 @@ import me.ltthuc.kmp.core.repository.AudioRepository
 import me.ltthuc.kmp.core.repository.SfxController
 import me.ltthuc.kmp.core.ui.screen.Destination
 import me.ltthuc.kmp.core.ui.theme.GrabeeTheme
+import me.ltthuc.kmp.gate.InternetGate
 import org.koin.compose.koinInject
 
 /**
@@ -72,6 +73,8 @@ internal fun GrabeeApp(
                 modifier = Modifier.fillMaxSize(),
             )
             overlay()
+            // Last, so it sits above everything (incl. the update banner) and wins back presses.
+            InternetGate(setting = setting)
         }
     }
 }

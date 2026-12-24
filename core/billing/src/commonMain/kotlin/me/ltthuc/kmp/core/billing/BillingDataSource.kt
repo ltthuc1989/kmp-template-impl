@@ -24,11 +24,12 @@ interface BillingDataSource {
 
     suspend fun restorePurchases(): PurchaseResult
 
-    /** Re-fetch ownership from the store and refresh [subscriptionState]. */
-    suspend fun refresh()
+    /**
+     * Re-fetch ownership from the store and refresh [subscriptionState].
+     * Returns false when the store could not be reached — callers must then keep what they had
+     * instead of treating the user as not having bought (offline buyers stay ad-free).
+     */
+    suspend fun refresh(): Boolean
 
     fun getCurrentSubscriptionState(): SubscriptionState
-
-    /** Curriculum levels currently owned (derived from active entitlements / fake state). */
-    fun getCurrentOwnedLevelIds(): Set<String>
 }

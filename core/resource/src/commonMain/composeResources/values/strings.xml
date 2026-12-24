@@ -381,4 +381,13 @@
     <string name="update_ready_title">Update ready</string>
     <string name="update_ready_message">Restart to get the newest lessons.</string>
     <string name="update_ready_action">Restart</string>
+    <!-- Remove ads (the only product) + internet gate -->
+    <string name="paywall_remove_ads_title">Remove ads</string>
+    <string name="paywall_remove_ads_subtitle">Every lesson stays free. Buy once to learn without ads.</string>
+    <string name="paywall_buy_remove_ads">Remove ads — %1$s</string>
+    <string name="setting_remove_ads_title">Remove ads</string>
+    <string name="setting_remove_ads_buy">Remove ads</string>
+    <string name="setting_remove_ads_owned">Ads removed</string>
+    <string name="no_internet_title">Internet connection needed</string>
+    <string name="no_internet_offline_hint">Buy “Remove ads” in Settings to use the app offline.</string>
 </resources>

@@ -9,9 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.HighQuality
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,20 +22,18 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import me.ltthuc.kmp.core.resource.Res
-import me.ltthuc.kmp.core.resource.paywall_feature_all_levels
-import me.ltthuc.kmp.core.resource.paywall_feature_all_levels_desc
 import me.ltthuc.kmp.core.resource.paywall_feature_high_quality
 import me.ltthuc.kmp.core.resource.paywall_feature_high_quality_desc
-import me.ltthuc.kmp.core.resource.paywall_feature_unlimited_downloads
-import me.ltthuc.kmp.core.resource.paywall_feature_unlimited_downloads_desc
+import me.ltthuc.kmp.core.resource.paywall_feature_no_ads
+import me.ltthuc.kmp.core.resource.paywall_feature_no_ads_desc
 import org.jetbrains.compose.resources.stringResource
 
-/** [levelName] is the level being sold ("Level 2: Short Vowels"); null when no single level is. */
+/**
+ * What Remove ads buys. Content is not on the list on purpose: every level is free for everyone,
+ * so "unlock all levels" would promise something non-buyers already have.
+ */
 @Composable
 internal fun PaywallFeatureList(
-    levelName: String?,
-    unitCount: Int,
-    isBundle: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -44,28 +42,13 @@ internal fun PaywallFeatureList(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        // Named after the level being sold. These lines used to be fixed text that said
-        // "Level 1" no matter which level the parent had tapped. Dropped entirely when there is no
-        // single level, rather than naming an empty one.
-        if (isBundle) {
-            PaywallFeatureItem(
-                icon = Icons.Default.Download,
-                title = stringResource(Res.string.paywall_feature_all_levels),
-                description = stringResource(Res.string.paywall_feature_all_levels_desc),
-            )
-        } else if (levelName != null) {
-            PaywallFeatureItem(
-                icon = Icons.Default.Download,
-                title = stringResource(Res.string.paywall_feature_unlimited_downloads, levelName),
-                description = stringResource(
-                    Res.string.paywall_feature_unlimited_downloads_desc,
-                    unitCount,
-                    levelName,
-                ),
-            )
-        }
         PaywallFeatureItem(
-            icon = Icons.Default.HighQuality,
+            icon = Icons.Default.Block,
+            title = stringResource(Res.string.paywall_feature_no_ads),
+            description = stringResource(Res.string.paywall_feature_no_ads_desc),
+        )
+        PaywallFeatureItem(
+            icon = Icons.Default.CloudOff,
             title = stringResource(Res.string.paywall_feature_high_quality),
             description = stringResource(Res.string.paywall_feature_high_quality_desc),
         )

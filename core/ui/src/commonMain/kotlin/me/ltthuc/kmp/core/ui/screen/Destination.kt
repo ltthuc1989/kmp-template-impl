@@ -19,17 +19,13 @@ sealed interface Destination : NavKey {
     @Serializable
     data class Paywall(
         val source: String,
-        val levelId: String? = null,
-        // True if the parental gate was already passed before navigating here (e.g. via the Pro
-        // icon) → the purchase button skips a second gate. False (default, e.g. tapping a locked
-        // unit) → the purchase button shows the parental gate first.
+        // True if the parental gate was already passed before navigating here (Settings sits
+        // behind the gate) → the purchase button skips a second gate. False → the purchase
+        // button shows the parental gate first.
         val gatedAlready: Boolean = false,
     ) : Destination {
         object Source {
             const val SETTINGS = "settings"
-            const val LEVEL_LOCKED = "level_locked"
-            const val LEVEL1_COMPLETE = "level1_complete"
-            const val UNIT_LOCKED = "unit_locked"
         }
     }
 

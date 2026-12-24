@@ -15,7 +15,6 @@ fun EntryProviderScope<NavKey>.paywallEntry() {
             PaywallScreen(
                 modifier = Modifier.fillMaxSize(),
                 source = destination.source,
-                levelId = destination.levelId,
                 gatedAlready = destination.gatedAlready,
             )
         }

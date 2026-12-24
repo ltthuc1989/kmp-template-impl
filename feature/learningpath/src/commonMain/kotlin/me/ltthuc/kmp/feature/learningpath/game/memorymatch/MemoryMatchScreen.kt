@@ -102,6 +102,7 @@ internal fun MemoryMatchScreen(
             topBar = {
                 StepHeader(
                     currentStepIndex = gameIndex,
+                    showBanner = false,
                     stepSegments = stepSegments,
                     onClose = onClose,
                     onStepJump = onJumpToGame,

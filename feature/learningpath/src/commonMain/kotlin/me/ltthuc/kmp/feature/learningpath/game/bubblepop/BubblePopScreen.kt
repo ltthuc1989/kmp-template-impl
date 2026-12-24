@@ -107,6 +107,7 @@ private fun BubblePopContent(
         topBar = {
             StepHeader(
                 currentStepIndex = currentSegment,
+                showBanner = false,
                 stepSegments = stepSegments,
                 onClose = onClose,
                 onStepJump = onStepJump,

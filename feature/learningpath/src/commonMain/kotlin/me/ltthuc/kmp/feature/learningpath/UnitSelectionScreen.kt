@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -68,18 +67,14 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.launch
-import me.ltthuc.kmp.core.model.FREE_UNITS_PER_LEVEL
-import me.ltthuc.kmp.core.model.MONETIZATION_ENABLED
 import me.ltthuc.kmp.core.model.UnitCard
 import me.ltthuc.kmp.core.model.UnitLetterPreview
 import me.ltthuc.kmp.core.model.UnitStatus
 import me.ltthuc.kmp.core.repository.ContentPackRepository
-import me.ltthuc.kmp.core.repository.LevelAccess
 import me.ltthuc.kmp.core.repository.PackState
 import me.ltthuc.kmp.core.repository.SfxController
 import me.ltthuc.kmp.core.resource.Res
 import me.ltthuc.kmp.core.resource.level_name
-import me.ltthuc.kmp.core.resource.unit_free_label
 import me.ltthuc.kmp.core.ui.ads.BottomBannerAd
 import me.ltthuc.kmp.core.ui.components.PuffySurface
 import me.ltthuc.kmp.core.ui.dialog.ParentalGateScreen
@@ -99,7 +94,6 @@ import org.koin.core.parameter.parametersOf
 
 private val AccentRed = Color(0xFFE63946)
 private val WarnAmber = Color(0xFF9A6B00)
-private val SoftPink = Color(0xFFF7B4BC)
 private val LockedGray = Color(0xFFE4E7EB)
 private val LockedTextGray = Color(0xFF9AA3AF)
 
@@ -129,7 +123,6 @@ internal fun UnitSelectionScreen(
     val navBackStack = LocalNavBackStack.current
     val sfx: SfxController = koinInject()
     val packRepository: ContentPackRepository = koinInject()
-    val levelAccess: LevelAccess = koinInject()
     val unitScope = rememberCoroutineScope()
     val packStates by packRepository.packStates.collectAsStateWithLifecycle()
     val lang = LocalAppLanguage.current
@@ -180,14 +173,10 @@ internal fun UnitSelectionScreen(
                     uiState.units.forEach { packRepository.refresh(it.unit.id) }
                 }
 
-                // Opening a level the parent has paid for is the signal to fetch it. One trigger,
-                // here: buying ends by returning to this very screen, so a second hook on the
-                // purchase itself would be the same work down a second path. Gated on access so
-                // browsing a level nobody bought never pulls 8.7MB.
+                // Opening a level is the signal to fetch it. Every level is free for everyone, so
+                // there is no purchase to wait for.
                 LaunchedEffect(levelId) {
-                    if (levelAccess.canOpenPaidUnitsNow(levelId)) {
-                        packRepository.downloadLevelInBackground(levelId)
-                    }
+                    packRepository.downloadLevelInBackground(levelId)
                 }
 
                 UnitSelectionList(
@@ -206,30 +195,18 @@ internal fun UnitSelectionScreen(
                         packStates[card.unit.id].toUnitContent(wasCompleted = card.completionCount > 0)
                     },
                     onUnitClick = { card ->
-                        when (card.status) {
-                            // Paid unit not owned → open the features/paywall screen directly (kid-safe
-                            // marketing). The parental gate appears on the purchase button there. No
-                            // content is fetched: nothing has been bought yet.
-                            UnitStatus.PremiumLocked -> navBackStack.add(
-                                Destination.Paywall(
-                                    source = Destination.Paywall.Source.UNIT_LOCKED,
-                                    levelId = levelId,
-                                    gatedAlready = false,
-                                ),
-                            )
-                            // Everything else: make sure the content is on the device, then apply
-                            // the ordinary rule. Getting the data first means a unit whose earlier
-                            // download failed retries on the very tap that wanted it, and the
-                            // sequential gate below stays the single place that decides entry.
-                            else -> unitScope.launch {
-                                val packId = card.unit.id
-                                if (!packRepository.ensureReady(packId)) return@launch
+                        // Make sure the content is on the device, then apply the ordinary rule.
+                        // Getting the data first means a unit whose earlier download failed
+                        // retries on the very tap that wanted it, and the sequential gate below
+                        // stays the single place that decides entry.
+                        unitScope.launch {
+                            val packId = card.unit.id
+                            if (!packRepository.ensureReady(packId)) return@launch
 
-                                if (card.status == UnitStatus.Locked) {
-                                    sfx.playPrompt("vp_locked", lang)
-                                } else {
-                                    navBackStack.add(Destination.Learning.LessonMap(levelId, packId))
-                                }
+                            if (card.status == UnitStatus.Locked) {
+                                sfx.playPrompt("vp_locked", lang)
+                            } else {
+                                navBackStack.add(Destination.Learning.LessonMap(levelId, packId))
                             }
                         }
                     },
@@ -411,15 +388,13 @@ private fun UnitTopBar(
 
 @Composable
 private fun UnitNumberBadge(status: UnitStatus, unitNumber: Int) {
-    val isFreeZone = MONETIZATION_ENABLED && unitNumber <= FREE_UNITS_PER_LEVEL
-    val isLocked = status == UnitStatus.Locked || status == UnitStatus.PremiumLocked
+    val isLocked = status == UnitStatus.Locked
     val onRed = status == UnitStatus.Active ||
         status == UnitStatus.Unlocked ||
         status == UnitStatus.Completed
 
     val container = when {
         onRed -> AccentRed
-        isFreeZone && isLocked -> SoftPink
         isLocked -> LockedGray
         else -> Color.White
     }
@@ -437,7 +412,7 @@ private fun UnitNumberBadge(status: UnitStatus, unitNumber: Int) {
             shape = CircleShape,
             containerColor = container,
             shadowElevation = 8.dp,
-            shadowTint = if (onRed || (isFreeZone && isLocked)) AccentRed else LockedTextGray,
+            shadowTint = if (onRed) AccentRed else LockedTextGray,
             shadowAlpha = 0.40f,
             topHighlightHeight = 14.dp,
             topHighlightAlpha = 0.55f,
@@ -452,12 +427,6 @@ private fun UnitNumberBadge(status: UnitStatus, unitNumber: Int) {
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(20.dp),
-                    )
-                    isFreeZone -> Text(
-                        text = stringResource(Res.string.unit_free_label),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (onRed) Color.White else Color.White.copy(alpha = 0.95f),
                     )
                     isLocked -> Icon(
                         imageVector = Icons.Filled.Lock,
@@ -474,35 +443,6 @@ private fun UnitNumberBadge(status: UnitStatus, unitNumber: Int) {
                 }
             }
         }
-        // Monkey-style small lock badge on a free-but-still-sequential-locked node.
-        if (isFreeZone && isLocked) {
-            BadgeLock(modifier = Modifier.align(Alignment.BottomEnd).offset(x = 4.dp, y = 4.dp))
-        }
-    }
-}
-
-@Composable
-private fun BadgeLock(modifier: Modifier = Modifier) {
-    PuffySurface(
-        shape = CircleShape,
-        containerColor = Color.White,
-        shadowElevation = 4.dp,
-        shadowTint = LockedTextGray,
-        shadowAlpha = 0.35f,
-        topHighlightHeight = 6.dp,
-        topHighlightAlpha = 0.7f,
-        bottomShadeHeight = 6.dp,
-        bottomShadeAlpha = 0.06f,
-        modifier = modifier.size(20.dp),
-    ) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Icon(
-                imageVector = Icons.Filled.Lock,
-                contentDescription = null,
-                tint = LockedTextGray,
-                modifier = Modifier.size(11.dp),
-            )
-        }
     }
 }
 
@@ -514,10 +454,8 @@ private fun UnitCardItem(
     lettersAreCluster: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    // Sequential lock = greyed + not clickable; premium lock = greyed but tappable (opens paywall).
-    val isSequentialLocked = card.status == UnitStatus.Locked
-    val isPremiumLocked = card.status == UnitStatus.PremiumLocked
-    val isLocked = isSequentialLocked || isPremiumLocked
+    // Sequential lock = greyed; a tap plays the spoken guide instead of navigating.
+    val isLocked = card.status == UnitStatus.Locked
     val containerColor = if (isLocked) {
         MaterialTheme.colorScheme.surfaceContainerLow
     } else {
@@ -527,7 +465,7 @@ private fun UnitCardItem(
     ElevatedCard(
         onClick = onClick,
         // Always tappable: a sequential-locked tap plays the spoken guide instead of navigating.
-        // PremiumLocked taps still open the paywall. Dim visuals are driven by isLocked below.
+        // Dim visuals are driven by isLocked below.
         enabled = true,
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(CardCornerRadius),
@@ -675,82 +613,79 @@ internal sealed interface UnitContent {
 /**
  * The card's trailing slot. It already carried "may I enter?" (play / lock); it now also
  * carries "is it here?" — one slot, one glance, instead of a second indicator elsewhere.
- * Lock always wins: an unpurchased unit must never show a download affordance.
  */
 @Composable
 private fun ActionPlayButton(status: UnitStatus, content: UnitContent) {
-    // Content comes first for every state except an unpurchased unit: play must never appear
-    // before the audio is actually on the device, or a child taps into a silent lesson. Locked
-    // units draw the same states in the locked greys — they are status, not something to tap.
-    if (status != UnitStatus.PremiumLocked) {
-        val locked = status == UnitStatus.Locked
-        val accent = if (locked) LockedTextGray else AccentRed
+    // Content comes first: play must never appear before the audio is actually on the device,
+    // or a child taps into a silent lesson. Locked units draw the same states in the locked
+    // greys — they are status, not something to tap.
+    val locked = status == UnitStatus.Locked
+    val accent = if (locked) LockedTextGray else AccentRed
 
-        when (content) {
-            is UnitContent.NeedsDownload -> {
-                SlotCircle(tint = accent) {
-                    Icon(
-                        imageVector = Icons.Filled.FileDownload,
-                        contentDescription = "Download this unit",
-                        tint = accent,
-                        modifier = Modifier.size(17.dp),
-                    )
-                }
-                return
+    when (content) {
+        is UnitContent.NeedsDownload -> {
+            SlotCircle(tint = accent) {
+                Icon(
+                    imageVector = Icons.Filled.FileDownload,
+                    contentDescription = "Download this unit",
+                    tint = accent,
+                    modifier = Modifier.size(17.dp),
+                )
             }
-            is UnitContent.NeedsUpdate -> {
-                // A cloud, not the plain tray arrow of NeedsDownload: the unit is already the
-                // child's, only a newer copy is out there. Refresh is not free to reuse here —
-                // it already means "your download failed, try again" two branches down.
-                SlotCircle(tint = accent) {
-                    Icon(
-                        imageVector = Icons.Filled.CloudDownload,
-                        contentDescription = "Get the updated lesson",
-                        tint = accent,
-                        modifier = Modifier.size(17.dp),
-                    )
-                }
-                return
-            }
-            is UnitContent.Downloading -> {
-                val animated by animateFloatAsState(content.fraction, label = "unitDownload")
-                Box(modifier = Modifier.size(PlayButtonSize), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(
-                        progress = { animated },
-                        modifier = Modifier.fillMaxSize(),
-                        color = accent,
-                        trackColor = if (locked) LockedGray else AccentRed.copy(alpha = 0.16f),
-                        strokeWidth = 2.5.dp,
-                        strokeCap = StrokeCap.Round,
-                    )
-                    // The arrow stays put while the ring fills around it: the slot keeps saying
-                    // "this is being fetched" rather than swapping to a number too small to read
-                    // at 26dp.
-                    Icon(
-                        imageVector = Icons.Filled.FileDownload,
-                        contentDescription = "Downloading",
-                        tint = accent,
-                        modifier = Modifier.size(13.dp),
-                    )
-                }
-                return
-            }
-            is UnitContent.Failed -> {
-                // Retry lives on the unit that failed, so the tap that wants the lesson is the
-                // tap that fetches it again. The downloader has already tried 3 times per file.
-                val tint = if (content.retryable) accent else WarnAmber
-                SlotCircle(tint = tint) {
-                    Icon(
-                        imageVector = if (content.retryable) Icons.Filled.Refresh else Icons.Filled.Warning,
-                        contentDescription = if (content.retryable) "Retry download" else "Cannot download",
-                        tint = tint,
-                        modifier = Modifier.size(17.dp),
-                    )
-                }
-                return
-            }
-            UnitContent.Ready -> Unit
+            return
         }
+        is UnitContent.NeedsUpdate -> {
+            // A cloud, not the plain tray arrow of NeedsDownload: the unit is already the
+            // child's, only a newer copy is out there. Refresh is not free to reuse here —
+            // it already means "your download failed, try again" two branches down.
+            SlotCircle(tint = accent) {
+                Icon(
+                    imageVector = Icons.Filled.CloudDownload,
+                    contentDescription = "Get the updated lesson",
+                    tint = accent,
+                    modifier = Modifier.size(17.dp),
+                )
+            }
+            return
+        }
+        is UnitContent.Downloading -> {
+            val animated by animateFloatAsState(content.fraction, label = "unitDownload")
+            Box(modifier = Modifier.size(PlayButtonSize), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(
+                    progress = { animated },
+                    modifier = Modifier.fillMaxSize(),
+                    color = accent,
+                    trackColor = if (locked) LockedGray else AccentRed.copy(alpha = 0.16f),
+                    strokeWidth = 2.5.dp,
+                    strokeCap = StrokeCap.Round,
+                )
+                // The arrow stays put while the ring fills around it: the slot keeps saying
+                // "this is being fetched" rather than swapping to a number too small to read
+                // at 26dp.
+                Icon(
+                    imageVector = Icons.Filled.FileDownload,
+                    contentDescription = "Downloading",
+                    tint = accent,
+                    modifier = Modifier.size(13.dp),
+                )
+            }
+            return
+        }
+        is UnitContent.Failed -> {
+            // Retry lives on the unit that failed, so the tap that wants the lesson is the
+            // tap that fetches it again. The downloader has already tried 3 times per file.
+            val tint = if (content.retryable) accent else WarnAmber
+            SlotCircle(tint = tint) {
+                Icon(
+                    imageVector = if (content.retryable) Icons.Filled.Refresh else Icons.Filled.Warning,
+                    contentDescription = if (content.retryable) "Retry download" else "Cannot download",
+                    tint = tint,
+                    modifier = Modifier.size(17.dp),
+                )
+            }
+            return
+        }
+        UnitContent.Ready -> Unit
     }
 
     when (status) {
@@ -780,20 +715,6 @@ private fun ActionPlayButton(status: UnitStatus, content: UnitContent) {
                 contentDescription = "Play",
                 tint = AccentRed,
                 modifier = Modifier.size(18.dp),
-            )
-        }
-        UnitStatus.PremiumLocked -> Box(
-            modifier = Modifier
-                .size(PlayButtonSize)
-                .clip(CircleShape)
-                .background(LockedGray),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Lock,
-                contentDescription = "Locked – purchase to unlock",
-                tint = LockedTextGray,
-                modifier = Modifier.size(16.dp),
             )
         }
         // Content is here, the previous lesson is not finished. Greyed play rather than an

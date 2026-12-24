@@ -20,8 +20,8 @@ import me.ltthuc.kmp.core.model.currentPlatform
 import kotlin.coroutines.resume
 
 /**
- * Real billing backed by RevenueCat. Ownership is derived from active entitlements (`level_n`),
- * mapped to curriculum level ids via [SubscriptionPlan.LEVEL_ENTITLEMENTS].
+ * Real billing backed by RevenueCat. Ownership = an active entitlement in
+ * [SubscriptionPlan.ENTITLEMENTS] (`remove_ads`).
  */
 class RevenueCatBillingDataSource(
     private val appConfig: AppConfig,
@@ -104,25 +104,23 @@ class RevenueCatBillingDataSource(
         }
     }
 
-    override suspend fun refresh() {
-        if (!isConfigured) return
-        suspendCancellableCoroutine { cont ->
+    override suspend fun refresh(): Boolean {
+        if (!isConfigured) return false
+        return suspendCancellableCoroutine { cont ->
             Purchases.sharedInstance.getCustomerInfo(
                 onSuccess = { info ->
                     updateFrom(info)
-                    cont.resume(Unit)
+                    cont.resume(true)
                 },
                 onError = {
                     Napier.e("Failed to refresh customer info: ${it.message}")
-                    cont.resume(Unit)
+                    cont.resume(false)
                 },
             )
         }
     }
 
     override fun getCurrentSubscriptionState(): SubscriptionState = _subscriptionState.value
-
-    override fun getCurrentOwnedLevelIds(): Set<String> = _subscriptionState.value.ownedLevelIds
 
     private suspend fun currentPackages(): List<Package>? {
         if (!isConfigured) return null
@@ -146,10 +144,7 @@ class RevenueCatBillingDataSource(
 
     private fun updateFrom(info: CustomerInfo) {
         _customerInfo.value = info
-        val owned = info.entitlements.active.keys
-            .mapNotNull { SubscriptionPlan.LEVEL_ENTITLEMENTS[it] }
-            .toSet()
-        _subscriptionState.value =
-            if (owned.isEmpty()) SubscriptionState.Free else SubscriptionState.Premium(owned)
+        val owns = info.entitlements.active.keys.any { it in SubscriptionPlan.ENTITLEMENTS }
+        _subscriptionState.value = if (owns) SubscriptionState.Premium else SubscriptionState.Free
     }
 }

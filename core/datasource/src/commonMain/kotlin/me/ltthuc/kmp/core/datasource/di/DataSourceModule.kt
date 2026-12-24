@@ -1,6 +1,7 @@
 package me.ltthuc.kmp.core.datasource.di
 
 import me.ltthuc.kmp.core.datasource.AppSettingDataSource
+import me.ltthuc.kmp.core.datasource.ReviewPromptDataSource
 import me.ltthuc.kmp.core.datasource.db.DatabaseSeeder
 import me.ltthuc.kmp.core.datasource.db.GrabeeDatabase
 import org.koin.core.module.Module
@@ -9,6 +10,7 @@ import org.koin.dsl.module
 
 val dataSourceModule = module {
     singleOf(::AppSettingDataSource)
+    singleOf(::ReviewPromptDataSource)
 
     single { get<GrabeeDatabase>().levelDao() }
     single { get<GrabeeDatabase>().unitDao() }

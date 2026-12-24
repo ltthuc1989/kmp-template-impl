@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -35,6 +36,22 @@ class AppSettingDataSource(
         scope = CoroutineScope(ioDispatcher),
         started = SharingStarted.WhileSubscribed(1000),
         initialValue = AppSetting.DEFAULT,
+    )
+
+    /**
+     * Same values as [setting], but `null` until DataStore has actually been read.
+     *
+     * [setting] starts at [AppSetting.DEFAULT] (plusMode = false, onboarding not seen), so a
+     * decision taken on its first value is a decision about a user who does not exist. Startup
+     * (splash, first backstack, the internet gate) must wait for this one instead: otherwise a
+     * Remove ads buyer opening the app offline sees the gate flash on the DEFAULT frame.
+     */
+    val loadedSetting: StateFlow<AppSetting?> = preference.data.map<_, AppSetting?> {
+        it.deserialize(formatter, AppSetting.serializer(), AppSetting.DEFAULT)
+    }.stateIn(
+        scope = CoroutineScope(ioDispatcher),
+        started = SharingStarted.WhileSubscribed(1000),
+        initialValue = null,
     )
 
     @OptIn(ExperimentalUuidApi::class)
@@ -88,26 +105,10 @@ class AppSettingDataSource(
         }
     }
 
-    suspend fun setOwnedLevelIds(ids: Set<String>) = withContext(ioDispatcher) {
-        if (setting.first().ownedLevelIds == ids) return@withContext
-        preference.edit {
-            it[stringPreferencesKey(AppSetting::ownedLevelIds.name)] =
-                formatter.encodeToString(SetSerializer(String.serializer()), ids)
-        }
-    }
-
     suspend fun setManualUnlockedLevelIds(ids: Set<String>) = withContext(ioDispatcher) {
         if (setting.first().manualUnlockedLevelIds == ids) return@withContext
         preference.edit {
             it[stringPreferencesKey(AppSetting::manualUnlockedLevelIds.name)] =
-                formatter.encodeToString(SetSerializer(String.serializer()), ids)
-        }
-    }
-
-    suspend fun setAdUnlockedLevelIds(ids: Set<String>) = withContext(ioDispatcher) {
-        if (setting.first().adUnlockedLevelIds == ids) return@withContext
-        preference.edit {
-            it[stringPreferencesKey(AppSetting::adUnlockedLevelIds.name)] =
                 formatter.encodeToString(SetSerializer(String.serializer()), ids)
         }
     }

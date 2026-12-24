@@ -90,6 +90,7 @@ internal fun SpellLettersScreen(
             topBar = {
                 StepHeader(
                     currentStepIndex = gameIndex,
+                    showBanner = false,
                     stepSegments = stepSegments,
                     onClose = onClose,
                     onStepJump = onJumpToGame,
