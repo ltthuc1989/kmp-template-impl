@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import me.ltthuc.kmp.feature.onboarding.OnboardingPageData
@@ -60,7 +61,8 @@ internal fun OnboardingPage(
 
         Text(
             text = stringResource(data.subtitle),
-            style = MaterialTheme.typography.bodyLarge,
+            // Balanced lines: Korean and Japanese otherwise leave one syllable alone on line two.
+            style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading),
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
