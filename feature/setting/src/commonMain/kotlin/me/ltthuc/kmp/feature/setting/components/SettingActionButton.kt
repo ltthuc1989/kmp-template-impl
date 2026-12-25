@@ -15,7 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
 import me.ltthuc.kmp.core.ui.theme.bold
+import me.ltthuc.kmp.core.ui.theme.uppercaseIn
 
 /**
  * Full-width bordered card acting as a button with a centered, bold colored label.
@@ -41,7 +43,7 @@ internal fun SettingActionButton(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = text.uppercase(),
+            text = text.uppercaseIn(LocalAppLanguage.current),
             style = MaterialTheme.typography.titleSmall.bold(),
             color = color,
         )

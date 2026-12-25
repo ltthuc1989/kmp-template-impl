@@ -18,8 +18,8 @@ import me.ltthuc.kmp.core.repository.LevelRepository
 import me.ltthuc.kmp.core.repository.UnitCompletionRepository
 import me.ltthuc.kmp.core.ui.audio.rememberAudioSession
 import me.ltthuc.kmp.core.ui.screen.Destination
-import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
 import me.ltthuc.kmp.core.ui.theme.LocalNavBackStack
+import me.ltthuc.kmp.core.ui.theme.LocalPromptLanguage
 import me.ltthuc.kmp.feature.learningpath.game.bubblepop.BubblePopScreen
 import me.ltthuc.kmp.feature.learningpath.game.dragwords.DragWordsScreen
 import me.ltthuc.kmp.feature.learningpath.game.filletter.FillLetterScreen
@@ -59,7 +59,7 @@ internal fun GameFlowScreen(
     val unitCompletionRepository: UnitCompletionRepository = koinInject()
     val levelRepository: LevelRepository = koinInject()
     val congratsAudio = rememberAudioSession()
-    val lang = LocalAppLanguage.current
+    val lang = LocalPromptLanguage.current
     val games = DEFAULT_UNIT_GAMES
     val totalGames = games.size
     val clampedIndex = gameIndex.coerceIn(0, totalGames - 1)

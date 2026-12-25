@@ -17,7 +17,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -43,8 +42,7 @@ import me.ltthuc.kmp.core.resource.common_reload
 import me.ltthuc.kmp.core.resource.error_network_description
 import me.ltthuc.kmp.core.resource.no_internet_offline_hint
 import me.ltthuc.kmp.core.resource.no_internet_title
-import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
-import me.ltthuc.kmp.core.ui.theme.LocalAppLocale
+import me.ltthuc.kmp.core.ui.theme.ParentLocale
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -107,7 +105,7 @@ private fun InternetGateContent(
     BackHandler(enabled = true) {}
 
     // Parent-facing: follow the chosen app language, like the update banner and the paywall.
-    CompositionLocalProvider(LocalAppLocale provides LocalAppLanguage.current) {
+    ParentLocale {
         Box(
             modifier = modifier
                 .fillMaxSize()

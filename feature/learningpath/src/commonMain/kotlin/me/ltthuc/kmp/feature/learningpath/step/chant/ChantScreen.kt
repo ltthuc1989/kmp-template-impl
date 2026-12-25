@@ -63,8 +63,8 @@ import me.ltthuc.kmp.core.resource.common_next
 import me.ltthuc.kmp.core.resource.step_guide_chant
 import me.ltthuc.kmp.core.ui.audio.rememberAudioSession
 import me.ltthuc.kmp.core.ui.screen.AsyncLoadContents
-import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
 import me.ltthuc.kmp.core.ui.theme.LocalPhonicsFontFamily
+import me.ltthuc.kmp.core.ui.theme.LocalPromptLanguage
 import me.ltthuc.kmp.feature.learningpath.step.common.PageDotsRow
 import me.ltthuc.kmp.feature.learningpath.step.common.PulseRings
 import me.ltthuc.kmp.feature.learningpath.step.common.StepContinueButton
@@ -110,7 +110,7 @@ internal fun ChantScreen(
 
     val audioState by viewModel.audioState.collectAsStateWithLifecycle()
     val guideAudio = rememberAudioSession()
-    val lang = LocalAppLanguage.current
+    val lang = LocalPromptLanguage.current
 
     DisposableEffect(viewModel) {
         onDispose { viewModel.onLeaveScreen() }

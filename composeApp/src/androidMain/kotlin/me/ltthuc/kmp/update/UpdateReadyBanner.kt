@@ -19,7 +19,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -28,8 +27,7 @@ import me.ltthuc.kmp.core.resource.Res
 import me.ltthuc.kmp.core.resource.update_ready_action
 import me.ltthuc.kmp.core.resource.update_ready_message
 import me.ltthuc.kmp.core.resource.update_ready_title
-import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
-import me.ltthuc.kmp.core.ui.theme.LocalAppLocale
+import me.ltthuc.kmp.core.ui.theme.ParentLocale
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -55,7 +53,7 @@ internal fun UpdateReadyBanner(
             enter = slideInVertically { it } + fadeIn(),
             exit = slideOutVertically { it } + fadeOut(),
         ) {
-            CompositionLocalProvider(LocalAppLocale provides LocalAppLanguage.current) {
+            ParentLocale {
                 Surface(
                     modifier = Modifier
                         .navigationBarsPadding()

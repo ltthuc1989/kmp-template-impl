@@ -46,7 +46,6 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -81,10 +80,10 @@ import me.ltthuc.kmp.core.ui.dialog.ParentalGateScreen
 import me.ltthuc.kmp.core.ui.screen.AsyncLoadContents
 import me.ltthuc.kmp.core.ui.screen.Destination
 import me.ltthuc.kmp.core.ui.screen.ScreenState
-import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
-import me.ltthuc.kmp.core.ui.theme.LocalAppLocale
 import me.ltthuc.kmp.core.ui.theme.LocalNavBackStack
 import me.ltthuc.kmp.core.ui.theme.LocalPhonicsFontFamily
+import me.ltthuc.kmp.core.ui.theme.LocalPromptLanguage
+import me.ltthuc.kmp.core.ui.theme.ParentLocale
 import me.ltthuc.kmp.feature.learningpath.step.common.PulseRings
 import me.ltthuc.kmp.feature.learningpath.step.common.WordDisplayView
 import org.jetbrains.compose.resources.stringResource
@@ -125,7 +124,7 @@ internal fun UnitSelectionScreen(
     val packRepository: ContentPackRepository = koinInject()
     val unitScope = rememberCoroutineScope()
     val packStates by packRepository.packStates.collectAsStateWithLifecycle()
-    val lang = LocalAppLanguage.current
+    val lang = LocalPromptLanguage.current
     // Settings sits behind a parental gate; show it in-place so the backstack (→ unit list) is kept.
     var showSettingsGate by remember { mutableStateOf(false) }
 
@@ -216,7 +215,7 @@ internal fun UnitSelectionScreen(
 
         // Parental gate before Settings. Shown in the parent's language (kid screens are forced EN).
         if (showSettingsGate) {
-            CompositionLocalProvider(LocalAppLocale provides lang) {
+            ParentLocale {
                 ParentalGateScreen(
                     modifier = Modifier.fillMaxSize(),
                     onPass = {

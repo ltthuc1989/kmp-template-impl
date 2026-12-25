@@ -16,11 +16,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import me.ltthuc.kmp.core.resource.Res
 import me.ltthuc.kmp.core.resource.paywall_buy_remove_ads
 import me.ltthuc.kmp.core.resource.paywall_restore
 import me.ltthuc.kmp.core.resource.paywall_trial_note
+import me.ltthuc.kmp.core.ui.theme.isolatedLtr
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -40,6 +42,7 @@ internal fun PaywallFooter(
             text = stringResource(Res.string.paywall_trial_note),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
         )
 
         Button(
@@ -61,7 +64,7 @@ internal fun PaywallFooter(
                 )
             } else {
                 Text(
-                    text = stringResource(Res.string.paywall_buy_remove_ads, priceString),
+                    text = stringResource(Res.string.paywall_buy_remove_ads, priceString.isolatedLtr()),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )

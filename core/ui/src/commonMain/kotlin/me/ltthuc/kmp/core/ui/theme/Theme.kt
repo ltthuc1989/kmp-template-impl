@@ -10,6 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import com.materialkolor.rememberDynamicColorScheme
 import me.ltthuc.kmp.core.model.AppConfig
 import me.ltthuc.kmp.core.model.AppSetting
@@ -32,11 +34,14 @@ fun GrabeeTheme(
     )
 
     // Kid-facing screens render in English (immersion); only the parent screens override their text
-    // locale back to [appLang]. Audio/voice prompts follow [appLang] everywhere via LocalAppLanguage.
+    // locale back to [appLang]. Voice prompts follow [LocalPromptLanguage].
     val appLang = resolveAppLanguage(appSetting.language, LocalAppLocale.deviceTag)
     CompositionLocalProvider(
         LocalAppLocale provides "en",
+        // Kid screens never mirror; ParentLocale turns right-to-left back on where it belongs.
+        LocalLayoutDirection provides LayoutDirection.Ltr,
         LocalAppLanguage provides appLang,
+        LocalPromptLanguage provides promptLanguageFor(appLang),
         LocalAppSetting provides appSetting,
         LocalAppConfig provides appConfig,
         LocalPhonicsFontFamily provides rememberPhonicsFontFamily(),

@@ -73,8 +73,8 @@ import me.ltthuc.kmp.core.resource.tracing_draw_here
 import me.ltthuc.kmp.core.ui.audio.ScreenVoicePrompt
 import me.ltthuc.kmp.core.ui.audio.rememberAudioSession
 import me.ltthuc.kmp.core.ui.screen.AsyncLoadContents
-import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
 import me.ltthuc.kmp.core.ui.theme.LocalPhonicsFontFamily
+import me.ltthuc.kmp.core.ui.theme.LocalPromptLanguage
 import me.ltthuc.kmp.feature.learningpath.step.common.ConfettiCanvas
 import me.ltthuc.kmp.feature.learningpath.step.common.PuffySurface
 import me.ltthuc.kmp.feature.learningpath.step.common.StepContinueButton
@@ -136,7 +136,7 @@ private fun TracingContent(
     var failCount by remember(currentLesson.id) { mutableStateOf(0) }
     val sfx = koinInject<SfxController>()
     val congratsAudio = rememberAudioSession()
-    val lang = LocalAppLanguage.current
+    val lang = LocalPromptLanguage.current
     val tracingScope = rememberCoroutineScope()
     var navigated by remember(currentLesson.id) { mutableStateOf(false) }
 

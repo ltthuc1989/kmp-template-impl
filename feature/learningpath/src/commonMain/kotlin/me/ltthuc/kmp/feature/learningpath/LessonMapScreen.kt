@@ -66,9 +66,9 @@ import me.ltthuc.kmp.core.ui.components.PuffySurface
 import me.ltthuc.kmp.core.ui.screen.AsyncLoadContents
 import me.ltthuc.kmp.core.ui.screen.Destination
 import me.ltthuc.kmp.core.ui.screen.ScreenState
-import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
 import me.ltthuc.kmp.core.ui.theme.LocalNavBackStack
 import me.ltthuc.kmp.core.ui.theme.LocalPhonicsFontFamily
+import me.ltthuc.kmp.core.ui.theme.LocalPromptLanguage
 import me.ltthuc.kmp.feature.learningpath.step.common.PulseRings
 import me.ltthuc.kmp.feature.learningpath.step.common.WordDisplayView
 import org.jetbrains.compose.resources.stringResource
@@ -108,7 +108,7 @@ internal fun LessonMapScreen(
     val levelRepository: LevelRepository = koinInject()
     val lessonProgressRepository: LessonProgressRepository = koinInject()
     val sfx: SfxController = koinInject()
-    val lang = LocalAppLanguage.current
+    val lang = LocalPromptLanguage.current
     val scope = rememberCoroutineScope()
     // Tapping a locked row speaks the "finish the previous one first" guide (vp_locked).
     val onLockedTap = { sfx.playPrompt("vp_locked", lang) }

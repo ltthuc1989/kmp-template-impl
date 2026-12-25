@@ -67,8 +67,8 @@ import me.ltthuc.kmp.core.resource.story_audio_cd
 import me.ltthuc.kmp.core.ui.audio.rememberAudioSession
 import me.ltthuc.kmp.core.ui.screen.AsyncLoadContents
 import me.ltthuc.kmp.core.ui.screen.Destination
-import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
 import me.ltthuc.kmp.core.ui.theme.LocalNavBackStack
+import me.ltthuc.kmp.core.ui.theme.LocalPromptLanguage
 import me.ltthuc.kmp.feature.learningpath.STORY_PROGRESS_ID
 import me.ltthuc.kmp.feature.learningpath.step.DEFAULT_VISIBLE_STEPS
 import me.ltthuc.kmp.feature.learningpath.step.STORY_SEGMENT_INDEX
@@ -218,7 +218,7 @@ private fun StoryContent(
     val currentPage by remember { derivedStateOf { pagerState.currentPage.coerceIn(0, scenes.lastIndex) } }
     val scope = rememberCoroutineScope()
     val guideAudio = rememberAudioSession()
-    val lang = LocalAppLanguage.current
+    val lang = LocalPromptLanguage.current
     var guidePlayed by remember(story.id) { mutableStateOf(false) }
 
     val titleRef = remember(story.id) { AudioRef.StoryTitle(story.id) }

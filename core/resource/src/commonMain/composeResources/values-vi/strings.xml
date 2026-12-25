@@ -27,7 +27,7 @@
     <string name="common_completed">Hoàn thành</string>
 
     <!-- Common Error -->
-    <string name="error_copy_to_clipboard">Sao chép nội dung lỗi</string>
+    <string name="error_copy_to_clipboard">Sao chép chi tiết lỗi</string>
     <string name="error_executed">Đã xảy ra lỗi</string>
     <string name="error_unknown">Đã xảy ra lỗi không xác định</string>
     <string name="error_download">Tải xuống thất bại</string>
@@ -133,8 +133,8 @@
     <string name="setting_palette_fluid">Chuyên nghiệp</string>
     <string name="setting_general">Chung</string>
     <string name="setting_language">Ngôn ngữ</string>
-    <string name="setting_language_description">Chọn ngôn ngữ ứng dụng.</string>
-    <string name="language_system">Hệ thống</string>
+    <string name="setting_language_description">Chọn ngôn ngữ ứng dụng</string>
+    <string name="language_system">Theo hệ thống</string>
     <string name="language_english">English</string>
     <string name="language_vietnamese">Tiếng Việt</string>
     <string name="setting_sound_effects">Hiệu ứng âm thanh</string>
@@ -144,8 +144,8 @@
     <string name="setting_support_rate">Đánh giá ứng dụng</string>
     <string name="setting_reset_progress">Đặt lại tiến độ</string>
     <string name="setting_reset_confirm_title">Đặt lại tiến độ?</string>
-    <string name="setting_reset_confirm_message">Thao tác này sẽ xóa toàn bộ tiến độ học tập và bắt đầu lại từ Cấp độ 1. Không thể hoàn tác.</string>
-    <string name="setting_share_message">Bé nhà mình đang học đọc với ABC Phonics Kids! 🎉</string>
+    <string name="setting_reset_confirm_message">Thao tác này sẽ xóa toàn bộ tiến độ học của bé và bắt đầu lại từ Level 1. Không thể hoàn tác.</string>
+    <string name="setting_share_message">Bé nhà mình đang học đọc tiếng Anh với ABC Phonics Kids! 🎉</string>
     <string name="setting_information">Thông tin</string>
     <string name="setting_information_app_version">Phiên bản ứng dụng</string>
     <string name="setting_other">Khác</string>
@@ -189,7 +189,7 @@
     <string name="paywall_feature_all_levels">Mở khoá cả 5 cấp độ</string>
     <string name="paywall_feature_all_levels_desc">Toàn bộ unit của mọi cấp độ — mua một lần.</string>
     <string name="paywall_feature_high_quality">Chế độ ngoại tuyến</string>
-    <string name="paywall_feature_high_quality_desc">Học mọi nơi — không cần internet.</string>
+    <string name="paywall_feature_high_quality_desc">Bài đã tải về học được khi không có mạng.</string>
     <string name="paywall_feature_no_ads">Không quảng cáo</string>
     <string name="paywall_feature_no_ads_desc">Không gian sạch sẽ, không xao nhãng cho bé.</string>
     <string name="paywall_feature_priority_support">Hỗ trợ ưu tiên</string>
@@ -206,18 +206,18 @@
     <string name="paywall_plan_bundle_label">Cả 5 cấp độ</string>
     <string name="paywall_plan_bundle_badge">Đáng giá nhất</string>
     <string name="paywall_subscribe">Mở khóa</string>
-    <string name="paywall_trial_note">Mua một lần — sở hữu mãi mãi. Không thuê bao.</string>
+    <string name="paywall_trial_note">Mua một lần — sở hữu mãi mãi. Không thu phí định kỳ.</string>
     <string name="paywall_restore">Khôi phục giao dịch</string>
     <string name="paywall_terms">Điều khoản dịch vụ</string>
     <string name="paywall_privacy">Chính sách bảo mật</string>
-    <string name="paywall_error_purchase_failed">Mua hàng thất bại.</string>
+    <string name="paywall_error_purchase_failed">Không hoàn tất được giao dịch mua.</string>
     <string name="paywall_level_short">Cấp độ %1$d</string>
     <string name="paywall_restored_other_levels">%1$s chưa mua — đã khôi phục %2$s.</string>
-    <string name="paywall_error_no_subscription_to_restore">Không tìm thấy giao dịch nào để khôi phục.</string>
+    <string name="paywall_error_no_subscription_to_restore">Không tìm thấy giao dịch mua nào trước đây.</string>
 
     <!-- Parental Gate (kids COPPA protection) -->
-    <string name="parental_gate_title">Chào ba mẹ!</string>
-    <string name="parental_gate_subtitle">Vui lòng nhập các số sau:</string>
+    <string name="parental_gate_title">Chào bố mẹ!</string>
+    <string name="parental_gate_subtitle">Bố mẹ nhập các số sau bằng chữ số:</string>
     <string name="parental_gate_backspace">Xóa</string>
     <string name="digit_word_0">Không</string>
     <string name="digit_word_1">Một</string>
@@ -364,12 +364,12 @@
     <string name="onboarding_get_started">Bắt đầu</string>
     <string name="onboarding_page1_title">Chào mừng!</string>
     <string name="onboarding_page1_subtitle">Bắt đầu hành trình phonics tiếng Anh</string>
-    <string name="onboarding_page2_title">Học âm</string>
-    <string name="onboarding_page2_subtitle">Thành thạo chữ cái và âm của chúng</string>
-    <string name="onboarding_page3_title">Chơi &amp; Học</string>
-    <string name="onboarding_page3_subtitle">Thành thạo chữ cái qua trò chơi vui</string>
+    <string name="onboarding_page2_title">Học âm chữ cái</string>
+    <string name="onboarding_page2_subtitle">Nắm vững từng chữ cái và âm của chữ đó</string>
+    <string name="onboarding_page3_title">Chơi &amp; học</string>
+    <string name="onboarding_page3_subtitle">Nắm vững chữ cái qua trò chơi vui</string>
     <string name="onboarding_page4_title">Giờ kể chuyện</string>
-    <string name="onboarding_page4_subtitle">Thưởng thức câu chuyện vui ở cuối mỗi chữ cái</string>
+    <string name="onboarding_page4_subtitle">Nghe một câu chuyện vui ở cuối mỗi unit</string>
 
     <!-- Content pack download (parent-facing: follows the app language) -->
     <string name="setting_storage_title">Dung lượng</string>
@@ -378,8 +378,8 @@
     <string name="setting_storage_delete">Xoá nội dung đã tải</string>
     <string name="setting_storage_delete_confirm">Xoá các bài đã tải của cấp độ này? Bạn có thể tải lại bất cứ lúc nào — quyền đã mua không bị ảnh hưởng.</string>
 
-    <string name="update_ready_title">Đã có bản mới</string>
-    <string name="update_ready_message">Khởi động lại để dùng bài học mới.</string>
+    <string name="update_ready_title">Bản mới đã sẵn sàng</string>
+    <string name="update_ready_message">Khởi động lại để hoàn tất cập nhật.</string>
     <string name="update_ready_action">Khởi động lại</string>
     <!-- Bỏ quảng cáo (sản phẩm duy nhất) + cổng cần internet -->
     <string name="paywall_remove_ads_title">Bỏ quảng cáo</string>
@@ -389,5 +389,5 @@
     <string name="setting_remove_ads_buy">Bỏ quảng cáo</string>
     <string name="setting_remove_ads_owned">Đã bỏ quảng cáo</string>
     <string name="no_internet_title">Cần kết nối internet</string>
-    <string name="no_internet_offline_hint">Mua gói “Bỏ quảng cáo” trong Cài đặt để dùng app khi không có mạng.</string>
+    <string name="no_internet_offline_hint">Mua gói “Bỏ quảng cáo” trong Cài đặt để học các bài đã tải về khi không có mạng.</string>
 </resources>

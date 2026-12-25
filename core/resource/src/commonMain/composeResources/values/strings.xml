@@ -27,7 +27,7 @@
     <string name="common_completed">Completed</string>
 
     <!-- Common Error -->
-    <string name="error_copy_to_clipboard">Copy error content</string>
+    <string name="error_copy_to_clipboard">Copy error details</string>
     <string name="error_executed">An error occurred</string>
     <string name="error_unknown">An unknown error occurred</string>
     <string name="error_download">Download failed</string>
@@ -36,7 +36,7 @@
     <string name="error_network_description">Please check your connection and try again.</string>
     <string name="error_paging">Unable to continue pagination</string>
     <string name="error_developing_feature">This feature is under development</string>
-    <string name="error_billing">Failed to retrieve purchase information</string>
+    <string name="error_billing">Couldn't load purchase information</string>
     <string name="error_ad_load_failed">Failed to load ad</string>
     <string name="error_ad_load_failed_description">We display ads to maintain service quality.</string>
     <string name="error_no_available_this_device">This feature is not available on this device</string>
@@ -133,8 +133,8 @@
     <string name="setting_palette_fluid">Professional</string>
     <string name="setting_general">General</string>
     <string name="setting_language">Language</string>
-    <string name="setting_language_description">Choose the app language.</string>
-    <string name="language_system">System</string>
+    <string name="setting_language_description">Choose app language</string>
+    <string name="language_system">System default</string>
     <string name="language_english">English</string>
     <string name="language_vietnamese">Tiếng Việt</string>
     <string name="setting_sound_effects">Sound effects</string>
@@ -144,8 +144,8 @@
     <string name="setting_support_rate">Rate app</string>
     <string name="setting_reset_progress">Reset progress</string>
     <string name="setting_reset_confirm_title">Reset progress?</string>
-    <string name="setting_reset_confirm_message">This will erase all your learning progress and start over from Level 1. This cannot be undone.</string>
-    <string name="setting_share_message">I am learning to read with ABC Phonics Kids! 🎉</string>
+    <string name="setting_reset_confirm_message">This will erase all of your child's learning progress and start over from Level 1. This cannot be undone.</string>
+    <string name="setting_share_message">My child is learning to read English with ABC Phonics Kids! 🎉</string>
     <string name="setting_information">Information</string>
     <string name="setting_information_app_version">App Version</string>
     <string name="setting_other">Other</string>
@@ -189,7 +189,7 @@
     <string name="paywall_feature_all_levels">Unlock all 5 levels</string>
     <string name="paywall_feature_all_levels_desc">Every unit of every level — one purchase.</string>
     <string name="paywall_feature_high_quality">Offline Mode</string>
-    <string name="paywall_feature_high_quality_desc">Learn anywhere — no internet needed.</string>
+    <string name="paywall_feature_high_quality_desc">Downloaded lessons work without internet.</string>
     <string name="paywall_feature_no_ads">No Ads</string>
     <string name="paywall_feature_no_ads_desc">A clean, distraction-free space for your child.</string>
     <string name="paywall_feature_priority_support">Priority Support</string>
@@ -213,11 +213,11 @@
     <string name="paywall_error_purchase_failed">Purchase failed.</string>
     <string name="paywall_level_short">Level %1$d</string>
     <string name="paywall_restored_other_levels">%1$s not purchased yet — restored %2$s.</string>
-    <string name="paywall_error_no_subscription_to_restore">No restorable purchases found.</string>
+    <string name="paywall_error_no_subscription_to_restore">No previous purchases found.</string>
 
     <!-- Parental Gate (kids COPPA protection) -->
     <string name="parental_gate_title">Hi, grown-ups!</string>
-    <string name="parental_gate_subtitle">Please enter the following numbers:</string>
+    <string name="parental_gate_subtitle">Type these numbers as digits:</string>
     <string name="parental_gate_backspace">Delete</string>
     <string name="digit_word_0">Zero</string>
     <string name="digit_word_1">One</string>
@@ -364,12 +364,12 @@
     <string name="onboarding_get_started">Get Started</string>
     <string name="onboarding_page1_title">Welcome!</string>
     <string name="onboarding_page1_subtitle">Start your English phonics adventure</string>
-    <string name="onboarding_page2_title">Learn Sounds</string>
+    <string name="onboarding_page2_title">Learn Letter Sounds</string>
     <string name="onboarding_page2_subtitle">Master letters and their sounds</string>
     <string name="onboarding_page3_title">Play &amp; Learn</string>
     <string name="onboarding_page3_subtitle">Master letters through fun games</string>
     <string name="onboarding_page4_title">Story Time</string>
-    <string name="onboarding_page4_subtitle">Enjoy a fun story at the end of each letter</string>
+    <string name="onboarding_page4_subtitle">Enjoy a fun story at the end of each unit</string>
 
     <!-- Content pack download (parent-facing: follows the app language) -->
     <string name="setting_storage_title">Storage</string>
@@ -379,7 +379,7 @@
     <string name="setting_storage_delete_confirm">Delete the downloaded lessons for this level? You can download them again any time — your purchase is not affected.</string>
 
     <string name="update_ready_title">Update ready</string>
-    <string name="update_ready_message">Restart to get the newest lessons.</string>
+    <string name="update_ready_message">Restart to finish updating.</string>
     <string name="update_ready_action">Restart</string>
     <!-- Remove ads (the only product) + internet gate -->
     <string name="paywall_remove_ads_title">Remove ads</string>
@@ -389,5 +389,5 @@
     <string name="setting_remove_ads_buy">Remove ads</string>
     <string name="setting_remove_ads_owned">Ads removed</string>
     <string name="no_internet_title">Internet connection needed</string>
-    <string name="no_internet_offline_hint">Buy “Remove ads” in Settings to use the app offline.</string>
+    <string name="no_internet_offline_hint">Buy “Remove ads” in Settings to use downloaded lessons offline.</string>
 </resources>

@@ -35,7 +35,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -78,9 +77,8 @@ import me.ltthuc.kmp.core.ui.dialog.ParentalGateScreen
 import me.ltthuc.kmp.core.ui.screen.AsyncLoadContents
 import me.ltthuc.kmp.core.ui.screen.Destination
 import me.ltthuc.kmp.core.ui.screen.view.LocalFloatingNavHeight
-import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
-import me.ltthuc.kmp.core.ui.theme.LocalAppLocale
 import me.ltthuc.kmp.core.ui.theme.LocalNavBackStack
+import me.ltthuc.kmp.core.ui.theme.ParentLocale
 import me.ltthuc.kmp.core.ui.utils.fadeOutBottom
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.stringResource
@@ -94,7 +92,6 @@ internal fun HomeScreen(
 ) {
     val screenState by viewModel.screenState.collectAsStateWithLifecycle()
     val navBackStack = LocalNavBackStack.current
-    val lang = LocalAppLanguage.current
     // Settings sits behind a parental gate; show it in-place so the Home backstack is kept.
     var showSettingsGate by remember { mutableStateOf(false) }
 
@@ -128,7 +125,7 @@ internal fun HomeScreen(
 
         // Parental gate before Settings. Shown in the parent's language (kid screens are forced EN).
         if (showSettingsGate) {
-            CompositionLocalProvider(LocalAppLocale provides lang) {
+            ParentLocale {
                 ParentalGateScreen(
                     modifier = Modifier.fillMaxSize(),
                     onPass = {

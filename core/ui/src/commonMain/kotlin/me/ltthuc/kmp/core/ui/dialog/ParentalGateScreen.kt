@@ -27,6 +27,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -38,8 +39,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import me.ltthuc.kmp.core.resource.Res
@@ -50,8 +53,11 @@ import me.ltthuc.kmp.core.resource.parental_gate_title
 import me.ltthuc.kmp.core.ui.audio.ScreenVoicePrompt
 import me.ltthuc.kmp.core.ui.components.PuffySurface
 import me.ltthuc.kmp.core.ui.screen.view.LocalFloatingNavVisibility
+import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
 import me.ltthuc.kmp.core.ui.theme.bold
 import me.ltthuc.kmp.core.ui.theme.extraBold
+import me.ltthuc.kmp.core.ui.theme.listSeparatorFor
+import me.ltthuc.kmp.core.ui.theme.uppercaseIn
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 import kotlin.random.Random
@@ -83,6 +89,7 @@ fun ParentalGateScreen(
     val scope = rememberCoroutineScope()
     var locked by remember { mutableStateOf(false) }
 
+    val language = LocalAppLanguage.current
     val digitWords = (0..9).map { stringResource(digitWordRes(it)) }
 
     // Screens show this gate in-place (Home keeps its own backstack entry), so the app's floating
@@ -133,7 +140,7 @@ fun ParentalGateScreen(
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = target.joinToString(", ") { digitWords[it].uppercase() },
+                text = target.joinToString(listSeparatorFor(language)) { digitWords[it].uppercaseIn(language) },
                 style = MaterialTheme.typography.headlineSmall.extraBold(),
                 color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Center,
@@ -142,49 +149,52 @@ fun ParentalGateScreen(
 
             Spacer(Modifier.height(36.dp))
 
-            // Dashes that fill in as the adult taps.
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(24.dp),
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .offset { IntOffset(shake.value.roundToInt(), 0) },
-            ) {
-                repeat(GATE_DIGIT_COUNT) { i ->
-                    val filled = i < entered.size
-                    Text(
-                        text = if (filled) entered[i].toString() else "—",
-                        style = MaterialTheme.typography.displaySmall.extraBold(),
-                        color = if (filled) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                    )
-                }
-            }
-
-            Spacer(Modifier.weight(1f))
-
-            NumberPad(
-                onDigit = { d ->
-                    if (locked) return@NumberPad
-                    if (target[entered.size] == d) {
-                        entered.add(d)
-                        if (entered.size == GATE_DIGIT_COUNT) {
-                            locked = true
-                            onPass()
-                        }
-                    } else {
-                        entered.clear()
-                        scope.launch { shake.shakeAnimation() }
+            // Numbers run left to right in every language, so the dashes and the pad never mirror.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                // Dashes that fill in as the adult taps.
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(24.dp),
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .offset { IntOffset(shake.value.roundToInt(), 0) },
+                ) {
+                    repeat(GATE_DIGIT_COUNT) { i ->
+                        val filled = i < entered.size
+                        Text(
+                            text = if (filled) entered[i].toString() else "—",
+                            style = MaterialTheme.typography.displaySmall.extraBold(),
+                            color = if (filled) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                        )
                     }
-                },
-                onBackspace = { if (entered.isNotEmpty()) entered.removeAt(entered.lastIndex) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(horizontal = 16.dp, vertical = 16.dp),
-            )
+                }
+
+                Spacer(Modifier.weight(1f))
+
+                NumberPad(
+                    onDigit = { d ->
+                        if (locked) return@NumberPad
+                        if (target[entered.size] == d) {
+                            entered.add(d)
+                            if (entered.size == GATE_DIGIT_COUNT) {
+                                locked = true
+                                onPass()
+                            }
+                        } else {
+                            entered.clear()
+                            scope.launch { shake.shakeAnimation() }
+                        }
+                    },
+                    onBackspace = { if (entered.isNotEmpty()) entered.removeAt(entered.lastIndex) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(horizontal = 16.dp, vertical = 16.dp),
+                )
+            }
         }
     }
 }

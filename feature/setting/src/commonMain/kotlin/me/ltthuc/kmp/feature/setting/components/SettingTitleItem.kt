@@ -6,7 +6,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
 import me.ltthuc.kmp.core.ui.theme.bold
+import me.ltthuc.kmp.core.ui.theme.uppercaseIn
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -22,7 +24,7 @@ internal fun SettingTitleItem(
             start = 24.dp,
             end = 24.dp,
         ),
-        text = stringResource(text).uppercase(),
+        text = stringResource(text).uppercaseIn(LocalAppLanguage.current),
         style = MaterialTheme.typography.bodyMedium.bold(),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

@@ -23,6 +23,7 @@ import me.ltthuc.kmp.core.resource.paywall_restore
 import me.ltthuc.kmp.core.resource.setting_remove_ads_buy
 import me.ltthuc.kmp.core.resource.setting_remove_ads_owned
 import me.ltthuc.kmp.core.resource.setting_remove_ads_title
+import me.ltthuc.kmp.core.ui.theme.isolatedLtr
 import me.ltthuc.kmp.feature.setting.components.SettingCard
 import me.ltthuc.kmp.feature.setting.components.SettingTitleItem
 import org.jetbrains.compose.resources.stringResource
@@ -80,7 +81,7 @@ internal fun SettingRemoveAdsSection(
                     TextButton(onClick = onBuy) {
                         Text(
                             if (price != null) {
-                                stringResource(Res.string.paywall_buy_remove_ads, price)
+                                stringResource(Res.string.paywall_buy_remove_ads, price.isolatedLtr())
                             } else {
                                 stringResource(Res.string.setting_remove_ads_buy)
                             },

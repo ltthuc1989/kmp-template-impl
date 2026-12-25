@@ -67,8 +67,8 @@ import me.ltthuc.kmp.core.resource.identify_listen_cd
 import me.ltthuc.kmp.core.resource.step_guide_identify
 import me.ltthuc.kmp.core.ui.audio.rememberAudioSession
 import me.ltthuc.kmp.core.ui.screen.AsyncLoadContents
-import me.ltthuc.kmp.core.ui.theme.LocalAppLanguage
 import me.ltthuc.kmp.core.ui.theme.LocalPhonicsFontFamily
+import me.ltthuc.kmp.core.ui.theme.LocalPromptLanguage
 import me.ltthuc.kmp.feature.learningpath.step.common.FillingWordDisplayView
 import me.ltthuc.kmp.feature.learningpath.step.common.PuffySurface
 import me.ltthuc.kmp.feature.learningpath.step.common.PulseRings
@@ -166,7 +166,7 @@ private fun IdentifyContent(
     val scope = rememberCoroutineScope()
     val sfx = koinInject<SfxController>()
     val guideAudio = rememberAudioSession()
-    val lang = LocalAppLanguage.current
+    val lang = LocalPromptLanguage.current
 
     // First entry plays the spoken guide ("Listen, then tap the right picture"), then the target word.
     // Later rounds just play the word.
