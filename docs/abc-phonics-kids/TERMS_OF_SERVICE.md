@@ -2,14 +2,14 @@
 title: Terms of Service
 app: ABC Phonics Kids
 effective_date: 2026-05-13
-last_updated: 2026-05-13
+last_updated: 2026-12-24
 contact: trungthuc89@gmail.com
 ---
 
 # Terms of Service — ABC Phonics Kids
 
 **Effective Date:** May 13, 2026
-**Last Updated:** May 13, 2026
+**Last Updated:** December 24, 2026
 
 These Terms of Service ("Terms") govern your access to and use of the mobile application **ABC Phonics Kids** ("the App", "we", "us", "our"). By downloading, installing, or using the App, you ("you", "the user", "parent or legal guardian") agree to be bound by these Terms. If you do not agree, please do not use the App.
 
@@ -51,10 +51,10 @@ All content in the App — including audio recordings, artwork, text, the phonic
 
 ## 4. In-App Purchases
 
-The App may offer optional in-app purchases to unlock additional learning content (for example, individual levels or content bundles).
+All lessons in the App are free. The App offers one optional in-app purchase, **"Remove Ads"**.
 
-- The App offers **at least one free unit per level** so you can try the content before buying.
-- Paid content is sold on a **per-level** basis, with an optional discounted bundle covering multiple levels.
+- "Remove Ads" is a **one-time purchase**, not a subscription. It removes all ads and lets lessons you have already downloaded work offline.
+- Without this purchase, the App shows ads and needs an internet connection.
 - All purchases are gated behind a **parental gate** before checkout.
 - All purchases are processed entirely by **Google Play Billing** (Android) or the **Apple App Store** (iOS). We do not collect or store your payment details.
 - Prices are shown in your local currency at the point of purchase and may vary by region and over time.
@@ -73,7 +73,7 @@ If you believe you were charged in error, please also contact us at the email be
 
 ## 5. Advertising
 
-The App does **not** display advertising of any kind. See our [Privacy Policy](/privacy) for full details on our data practices.
+The App displays ads suitable for all ages unless you have bought "Remove Ads". Ads are not personalized. See our [Privacy Policy](/privacy) for full details on our data practices.
 
 ---
 
@@ -135,4 +135,4 @@ If you have any questions about these Terms, please contact us:
 
 ---
 
-*These Terms of Service were last updated on May 13, 2026.*
+*These Terms of Service were last updated on December 24, 2026.*

@@ -2,14 +2,14 @@
 title: Privacy Policy
 app: ABC Phonics Kids
 effective_date: 2026-05-13
-last_updated: 2026-05-13
+last_updated: 2026-12-24
 contact: trungthuc89@gmail.com
 ---
 
 # Privacy Policy — ABC Phonics Kids
 
 **Effective Date:** May 13, 2026
-**Last Updated:** May 13, 2026
+**Last Updated:** December 24, 2026
 
 This Privacy Policy explains how the mobile application **ABC Phonics Kids** ("the App", "we", "us", "our") handles information when you use it. By using the App, you agree to the practices described here. If you do not agree, please do not use the App.
 
@@ -32,6 +32,8 @@ We collect the **minimum information necessary** to run the App. We do **not** k
 
 - **Learning progress & preferences** — stored **locally on your device** only. We do not upload it to our servers.
 - **Anonymous technical data** — basic device information (model, OS version, language) and crash reports, used only to keep the App working and fix bugs. This data is not used to identify any child.
+- **Usage data** — basic app activity, such as screens opened, collected through Google Analytics for Firebase with a random app identifier. Advertising ID collection and ad personalization are turned off.
+- **Advertising data** — if you have not bought "Remove Ads", Google AdMob receives technical data needed to show and measure ads, such as IP address, device information and ad interactions.
 
 ---
 
@@ -43,7 +45,7 @@ The App does **not** collect:
 - Location data
 - Photos, videos, or voice recordings
 - Contacts or social media logins
-- Advertising identifiers (AAID / IDFA)
+- Advertising identifiers (AAID / IDFA) — the App does not request permission to access them
 
 ---
 
@@ -55,8 +57,9 @@ We use the limited information only to:
 2. Save your learning progress locally on the device
 3. Process optional in-app purchases through the app store
 4. Diagnose crashes and fix bugs
+5. Show non-personalized ads to users who have not bought "Remove Ads"
 
-We do **not** sell, rent, or trade any information to third parties.
+We do **not** sell, rent, or trade any information. Service providers listed in Section 5 process data to perform their function.
 
 ---
 
@@ -64,16 +67,22 @@ We do **not** sell, rent, or trade any information to third parties.
 
 We rely on a small number of trusted service providers to run the App. They process only what is needed for their function, under their own privacy policies:
 
-- **Google Firebase** (Google LLC) — securely stores and delivers the App's audio content, and collects anonymous crash reports.
+- **Google Firebase** (Google LLC) — securely stores and delivers the App's audio content, collects anonymous crash reports, and provides basic usage analytics.
+- **Google AdMob** (Google LLC) — shows ads to users who have not bought "Remove Ads". See [Google's Privacy Policy](https://policies.google.com/privacy).
 - **App Stores & RevenueCat** — in-app purchases are processed entirely by **Google Play** (Android) or the **Apple App Store** (iOS), with **RevenueCat** validating purchase receipts. We never receive or store your payment details.
 
-We do **not** integrate any advertising networks or social media SDKs (e.g., Facebook, TikTok).
+We do **not** integrate any social media SDKs (e.g., Facebook, TikTok).
 
 ---
 
-## 6. No Advertising
+## 6. Advertising
 
-The App does **not** display any advertising. We show no banner, interstitial, or rewarded ads, use no advertising SDKs, and do not use advertising identifiers (AAID / IDFA).
+All lessons are free and supported by ads, shown through **Google AdMob**.
+
+- Every ad request is marked as **child-directed** and for users under the age of consent, so ads are **not personalized**.
+- Ads are limited to content rated **G** (suitable for all ages).
+- The App does not use advertising identifiers (AAID / IDFA).
+- A one-time "Remove Ads" purchase, made behind a parental gate, removes all ads.
 
 ---
 
@@ -111,4 +120,4 @@ We may update this Policy from time to time. Material changes will be reflected 
 
 ---
 
-*This Privacy Policy was last updated on May 13, 2026.*
+*This Privacy Policy was last updated on December 24, 2026.*
