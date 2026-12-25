@@ -1,57 +1,71 @@
-# Play Store Listing — Turkey (tr-TR)
+# Play Store Listing — tr-TR
 
-> 🛑 **STALE — DO NOT SHIP (audit 2026-08-17).** Written for Mốc 1. Now wrong on three
-> counts: Level 2 has shipped (16 stories, not 8), "488+ words" counted unshipped levels
-> L3–L5, and in-app purchases are live (`MONETIZATION_ENABLED = true`). Per the EN+VN
-> locale scope, this file is not being retranslated yet. Rewrite from
-> `../en-US/listing.md` before submitting this locale.
+Written by translate-verify from `docs/i18n/store-source.json`.
 
-⚠️ **Mốc 1 strategy**: 100% FREE, NO ADS.
-
-## App title (29 chars)
+## App title (29/30 chars)
 
 ```
-Phonics Kids: Çocuk İngilizce
+ABC Phonics Çocuk İngilizcesi
 ```
 
-## Short description (78 chars)
+## Short description (53/80 chars)
 
 ```
-Çocuk phonics — 488+ kelime, 8 hikaye, 6 mini oyun ücretsiz ✨
+Ses ses İngilizce okumayı öğrenin: 3-8 yaş, 40 hikâye
 ```
 
-## Long description (~870 chars)
+## Long description (2871/4000 chars)
 
 ```
-Phonics Kids — phonics ile İngilizce okumayı öğren. 488+ kelime, 8 hikaye, 6 mini oyun, 3-8 yaş çocuklar için.
+ABC Phonics Kids: 3-8 yaş arası çocuklar, her seferinde bir ses öğrenerek İngilizce okumayı öğrenir. Tüm dersler ücretsizdir. 5 seviye, 488+ kelime, 40 hikâye, 6 mini oyun.
 
-Phonics Kids, 3-8 yaş çocukların kanıtlanmış phonics yöntemiyle İngilizce okumayı öğrenmesine yardımcı olur. A-Z alfabesini ustalaşın, harf seslerini birleştirin ve 8 sesli hikaye okuyun — her hikayeden sonra 6 eğlenceli mini oyunla pekiştirin.
+İngilizce okumak yazımla değil, seslerle başlar. ABC Phonics Kids çocuğunuza önce her harfin çıkardığı sesi, sonra bu sesleri birleştirip kelime okumayı öğretir. İngiltere ve ABD'deki okullar da okumayı böyle öğretir. Amaç, çocuğunuzun yeni bir kelimeyi önceden kimse ona okumadan kendi başına okuyabilmesidir. Uygulama, İngilizce ister ana dilleri ister ikinci dilleri olsun, okul öncesi, anaokulu ve birinci sınıf çocukları için hazırlandı.
 
-🌟 ÇOCUKLAR NE ÖĞRENİR
-✓ Yerel telaffuzlu A-Z alfabesi
-✓ Sesli 488+ İngilizce kelime
-✓ 8 hikaye — anlatıcı okurken kelimeler parlıyor
-✓ Doğruluk puanlamalı akıllı harf çizimi
+🌟 ÇOCUKLAR NE ÖĞRENİR?
+✓ 5 seviye: A'dan Z'ye harflerden television gibi kelimelere kadar
+✓ 488+ kelime, hepsi sesli okunur
+✓ 40 hikâye: anlatıcı okudukça her kelime renklenir
 
-🎮 Ünite başına 6 MİNİ OYUN
+📖 SEVİYE 1: ALFABE
+✓ A'dan Z'ye 26 harfin tamamı
+✓ Yalnızca ABC şarkısı değil: çocuklar her harfin sesini öğrenir
+✓ Çocuklar her harfi parmağıyla çizer, uygulama her çizgiyi kontrol eder
+✓ Yeni öğrenilen harflerle hazırlanmış 8 hikâye
+
+📖 SEVİYE 2: KISA ÜNLÜLER
+✓ cat kelimesindeki a, bed kelimesindeki e, big kelimesindeki i, hot kelimesindeki o, cup kelimesindeki u
+✓ Çocuklar sesleri söyler ve yüksek sesle birleştirir: c - a - t, cat
+✓ Bir harfi değiştirip tüm grubu okurlar: cat, hat, bat, mat
+✓ Yalnızca "c" harfini değil, "cat" kelimesinin tamamını çizerler
+✓ 8 yeni hikâye, tüm kelimeleri önceden öğrenilmiş
+
+📖 SEVİYE 3: UZUN ÜNLÜLER
+✓ Çocuklar daha uzun kelimeler okur: cake, home, happy, blue, moon
+✓ Tek ses, birkaç yazılış: rain de olsa day de olsa çocuklar ikisini de doğru okur
+✓ 24 derste 96 yeni kelime
+✓ Çocukların kendi başına okuduğu 8 yeni hikâye
+
+📖 SEVİYE 4: YAN YANA ÜNSÜZLER
+✓ Çocuklar daha zor kelimeler okur: frog, snake, fish, three, splash
+✓ 24 derste 96 yeni kelime
+✓ 8 yeni hikâye
+
+📖 SEVİYE 5: HARF BİRLEŞİMLERİ
+✓ Çocuklar uzun kelimeler okur: banana, umbrella, television
+✓ knife ve write gibi, bazı harfleri okunmayan kelimeler: uygulama yardımcı olmak için bu harfleri daha açık renkte gösterir
+✓ 24 derste 96 yeni kelime
+✓ 8 yeni hikâye
+
+🎮 HER ÜNİTEDE 6 MİNİ OYUN
 Bubble Pop • Memory Match • Fill Letter • Pick Word • Spell Letters • Drag Words
 
-📚 PHONICS YÖNTEMİ
-Synthetic phonics — UK National Curriculum ve US Common Core okullarında kullanılır.
+📚 NASIL ÖĞRETİR?
+Her seferinde bir ses, her adım bir öncekinin üzerine kurulur. Çocuklar her harfin sesini öğrenir, sonra bu sesleri birleştirip kelimeyi okur. Hiçbir kelime görünüşüne bakılarak ezberlenmez, her kelime ses ses çözülür. İngiltere ve ABD'deki okullar da okuma öğretirken phonics kullanır.
 
-👨‍👩‍👧 ÇOCUKLAR İÇİN GÜVENLİ
-✓ %100 COPPA uyumlu — kişisel veri toplanmaz
+👨‍👩‍👧 ÜCRETSİZ VE ÇOCUKLAR İÇİN GÜVENLİ
+✓ Tüm dersler ücretsizdir. Uygulama reklam gösterir ve internet bağlantısı gerektirir
+✓ "Reklamları kaldır" seçeneğini bir kez satın alın: reklamlar kalkar, indirilen dersler çevrimdışı çalışır
+✓ Reklamlar, her yaşa uygun olarak derecelendirilmiş içerikle sınırlıdır
+✓ Satın alma işlemleri ebeveyn kontrolüyle korunur
 ✓ Kayıt yok, e-posta yok, hesap yok
-✓ Tamamen reklamsız
-
-📧 support@abcphonicskids.com
-🔒 https://ltthuc1989.github.io/phonics-kids/
 ```
-
-## Target keywords
-
-| Tier | Keyword | English | Target |
-|---|---|---|---|
-| 1 | `çocuk İngilizcesi` | Kids English | Top 30 |
-| 2 | `çocuk phonics` | Phonics kids | Top 5 ⭐ |
-| 3 | `çocuk İngilizce uygulaması` | Kids English app | Top 10 |

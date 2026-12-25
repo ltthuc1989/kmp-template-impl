@@ -1,5 +1,11 @@
 # Play Store Listing — Default English (en-US)
 
+🚨 **Ads-release copy (2026-12-24). Publish it only together with the build that shows ads.**
+All lessons are free with ads; one purchase, "Remove Ads", removes them and makes downloaded
+lessons work offline. Where the older notes below mention `No ads`, per-level purchases or
+unconditional offline use, this copy replaces them. The source text for translation is
+`docs/i18n/store-source.json`; keep both in step.
+
 ⚠️ **Mốc 4 draft — adds Level 4 and Level 5.** Diff against [live.md](live.md) before
 pasting into Play Console. Refresh that snapshot first:
 `python3 marketing/store-listing/fetch-live.py en-US`.
@@ -63,9 +69,9 @@ parent uses.
 ## Long description
 
 ```
-Phonics Kids — kids 3-8 learn to read English, one sound at a time. No ads, ever. 5 levels, 488+ words, 40 stories, 6 mini-games.
+ABC Phonics Kids — children ages 3-8 learn to read English, one sound at a time. Every lesson is free. 5 levels, 488+ words, 40 stories, 6 mini-games.
 
-Reading English starts with sounds, not spellings. Phonics Kids teaches your child the sound each letter makes, then how to push those sounds together into a word — the way schools in the UK and US teach reading. The goal is a child who can work out a word nobody has read to them first. Built for preschool, kindergarten and first-grade readers, at home or learning English as a second language.
+Reading English starts with sounds, not spellings. ABC Phonics Kids teaches your child the sound each letter makes, then how to push those sounds together into a word — the way schools in the UK and US teach reading. The goal is a child who can read a new word without anyone reading it to them first. Built for preschool, kindergarten and first-grade kids, whether English is their first or second language.
 
 🌟 WHAT KIDS LEARN
 ✓ 5 levels — from A to Z all the way to words like television
@@ -98,21 +104,22 @@ Reading English starts with sounds, not spellings. Phonics Kids teaches your chi
 
 📖 LEVEL 5: LETTER COMBINATIONS
 ✓ Kids read long words: banana, umbrella, television
-✓ Words with letters you don't say, like knife and write — the app fades those letters to help
+✓ Words with letters you don't say, like knife and write — the app shows those letters in a lighter color to help
 ✓ 96 new words across 24 lessons
 ✓ 8 new stories
 
-🎮 6 MINI-GAMES per unit
+🎮 6 MINI-GAMES IN EVERY UNIT
 Bubble Pop • Memory Match • Fill Letter • Pick Word • Spell Letters • Drag Words
 
 📚 HOW IT TEACHES
-One sound at a time, in the order schools use. Kids learn the sound each letter makes, then push those sounds together into a word. Nothing is memorised by its shape — every word is worked out. It is the method behind the UK National Curriculum and US Common Core.
+One sound at a time, each step building on the last. Kids learn the sound each letter makes, then push those sounds together into a word. Nothing is memorized by its shape — every word is worked out. Schools in the UK and US use phonics to teach reading too.
 
-👨‍👩‍👧 KID-SAFE
-✓ No ads — no banners, no video ads, ever
+👨‍👩‍👧 FREE AND KID-SAFE
+✓ Every lesson is free. The app shows ads and needs an internet connection
+✓ Buy "Remove ads" once: no more ads, and downloaded lessons work offline
+✓ Ads are limited to content rated for all ages
+✓ Purchases sit behind a parent check
 ✓ No sign-up, no email, no account
-✓ No personal data collected (COPPA)
-✓ Works offline after a one-time download
 ```
 
 ## Why each section changed
@@ -199,7 +206,7 @@ partly on conversion, which unreadable copy suppresses.
 | 6 mini-games per unit | `game/GameRegistry.kt` → `DEFAULT_UNIT_GAMES` |
 | L4, L5 content shipped | `content_manifest.json` packs L4U3–U8, L5U3–U8 on CDN; U1–U2 bundled in `files/audio/level_4|5/` |
 | L4, L5 purchasable | `SubscriptionPlan.kt:27-28` → `phonics_level_4`, `phonics_level_5` |
-| ad-free | no AdMob/AppLovin in `gradle/libs.versions.toml`; store shows no "Contains ads" badge |
+| ads limited to all-ages content | `composeApp/src/androidMain/.../ads/AdsInitializer.kt` — child-directed tag, max rating G |
 
 **Reference data no longer claimed in the copy** (kept in case it returns): 25 word families
 in L2; 18 long-vowel spellings in L3 (4 split digraphs + 14 vowel teams).
@@ -207,19 +214,21 @@ in L2; 18 long-vowel spellings in L3 (4 split digraphs + 14 vowel teams).
 ## Do NOT claim
 
 - ❌ "100% free" / "no in-app purchases" — IAP is live and the store badge shows it.
-- ❌ Unqualified "works offline" — audio must be downloaded per level first.
+- ❌ "No ads" / "ad-free" without the "Remove Ads" purchase next to it.
+- ❌ "We collect no data" — Analytics, Crashlytics and AdMob are in the app.
+- ❌ Unqualified "works offline" — needs "Remove Ads" and downloaded lessons.
 - ❌ "every word has a picture" — 82 of 96 L3 words are emoji-only; just 14 have WebP art.
 - ❌ "every silent letter is faded" everywhere — fading is in the Level 5 sound-blending step only.
 - ⚠️ "488+ words" is kept by owner decision; 426 unique.
 
 ## Action items
 
-- [x] Ads removed from code (AdMob + AppLovin)
-- [x] Data Safety: Contains ads = No (verified live — no badge)
+- [ ] Play Console: set Contains ads = Yes and redo Data safety, in the same release as this copy
+- [ ] Re-publish the web privacy policy and terms
 - [x] Pricing: Free with in-app purchases (verified live — badge shown)
 - [x] Mốc 3 copy (L2 + L3 + rewrite) pasted — verified live 2026-10-04
 - [ ] Paste this draft into Play Console → en-US (adds L4 + L5, 40 stories)
 - [ ] Re-run `fetch-live.py` after publishing to re-baseline `live.md`
 - [ ] Reshoot screenshots — add at least one Level 4/5 screen
 - [ ] Check the feature graphic for a hard-coded "24 stories" / "8 stories"
-- [ ] `phonics_level_4` and `phonics_level_5` live and priced in Play Console
+- [ ] "Remove Ads" product live and priced in Play Console

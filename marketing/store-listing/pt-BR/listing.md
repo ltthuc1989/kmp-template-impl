@@ -1,58 +1,71 @@
-# Play Store Listing — Brazil (pt-BR)
+# Play Store Listing — pt-BR
 
-> 🛑 **STALE — DO NOT SHIP (audit 2026-08-17).** Written for Mốc 1. Now wrong on three
-> counts: Level 2 has shipped (16 stories, not 8), "488+ words" counted unshipped levels
-> L3–L5, and in-app purchases are live (`MONETIZATION_ENABLED = true`). Per the EN+VN
-> locale scope, this file is not being retranslated yet. Rewrite from
-> `../en-US/listing.md` before submitting this locale.
+Written by translate-verify from `docs/i18n/store-source.json`.
 
-⚠️ **Mốc 1 strategy**: 100% FREE, NO ADS.
-
-## App title (28 chars)
+## App title (27/30 chars)
 
 ```
-Phonics Kids: Inglês Crianças
+ABC Phonics Inglês Infantil
 ```
 
-## Short description (78 chars)
+## Short description (65/80 chars)
 
 ```
-Phonics inglês crianças — 488+ palavras, 8 histórias, 6 mini-jogos grátis ✨
+Aprenda a ler em inglês, som por som: de 3 a 8 anos, 40 histórias
 ```
 
-## Long description (~870 chars)
+## Long description (2889/4000 chars)
 
 ```
-Phonics Kids — aprenda a ler inglês com phonics. 488+ palavras, 8 histórias, 6 mini-jogos para crianças 3-8.
+ABC Phonics Kids — crianças de 3 a 8 anos aprendem a ler em inglês, um som de cada vez. Todas as lições são grátis. 5 níveis, 488+ palavras, 40 histórias, 6 minijogos.
 
-Phonics Kids ajuda crianças de 3-8 anos a aprender a ler inglês através do método phonics comprovado. Domine o alfabeto A-Z, junte sons de letras, e leia 8 histórias narradas — reforçadas por 6 mini-jogos divertidos após cada história.
+Ler em inglês começa pelos sons, não pela ortografia. O ABC Phonics Kids ensina à criança o som de cada letra e depois como juntar esses sons para formar uma palavra, do jeito que as escolas do Reino Unido e dos Estados Unidos ensinam a ler. O objetivo é que a criança consiga ler uma palavra nova sem que ninguém leia para ela antes. Feito para a educação infantil e o primeiro ano, seja o inglês a primeira ou a segunda língua da criança.
 
 🌟 O QUE AS CRIANÇAS APRENDEM
-✓ Alfabeto A-Z com pronúncia nativa
-✓ 488+ palavras de vocabulário inglês com áudio
-✓ 8 histórias — palavras se iluminam enquanto o narrador lê
-✓ Traçado inteligente de letras com pontuação de precisão
+✓ 5 níveis — do A ao Z até palavras como television
+✓ 488+ palavras, todas lidas em voz alta
+✓ 40 histórias — cada palavra se ilumina quando o narrador a lê
 
-🎮 6 MINI-JOGOS por unidade
+📖 NÍVEL 1: O ALFABETO
+✓ Todas as 26 letras, de A a Z
+✓ Não é só a música do ABC: as crianças aprendem o som de cada letra
+✓ Elas traçam cada letra e o app confere cada traço
+✓ 8 histórias feitas com as letras que as crianças acabaram de aprender
+
+📖 NÍVEL 2: VOGAIS CURTAS
+✓ O a de cat, o e de bed, o i de big, o o de hot, o u de cup
+✓ As crianças falam os sons e juntam tudo em voz alta: c - a - t, cat
+✓ Trocam uma letra e leem o grupo inteiro: cat, hat, bat, mat
+✓ Traçam a palavra inteira: "cat", não só "c"
+✓ 8 histórias novas, só com palavras já aprendidas
+
+📖 NÍVEL 3: VOGAIS LONGAS
+✓ As crianças leem palavras mais longas: cake, home, happy, blue, moon
+✓ Um som, várias formas de escrever: rain ou day, elas leem as duas certo
+✓ 96 palavras novas em 24 lições
+✓ 8 histórias novas, que as crianças leem sozinhas
+
+📖 NÍVEL 4: CONSOANTES JUNTAS
+✓ As crianças leem palavras mais difíceis: frog, snake, fish, three, splash
+✓ 96 palavras novas em 24 lições
+✓ 8 histórias novas
+
+📖 NÍVEL 5: COMBINAÇÕES DE LETRAS
+✓ As crianças leem palavras longas: banana, umbrella, television
+✓ Palavras com letras que não se pronunciam, como knife e write: o app mostra essas letras em uma cor mais clara para ajudar
+✓ 96 palavras novas em 24 lições
+✓ 8 histórias novas
+
+🎮 6 MINIJOGOS EM CADA UNIDADE
 Bubble Pop • Memory Match • Fill Letter • Pick Word • Spell Letters • Drag Words
 
-📚 MÉTODO PHONICS
-Synthetic phonics — usado por escolas do UK National Curriculum e US Common Core.
+📚 COMO O APP ENSINA
+Um som de cada vez, e cada etapa parte da anterior. As crianças aprendem o som de cada letra e depois juntam esses sons para formar uma palavra. Nada é decorado pela aparência: cada palavra é lida som por som. As escolas do Reino Unido e dos Estados Unidos também usam phonics para ensinar a ler.
 
-👨‍👩‍👧 SEGURO PARA CRIANÇAS
-✓ 100% em conformidade com COPPA — sem coleta de dados pessoais
-✓ Sem cadastro, sem email, sem conta
-✓ Completamente sem anúncios
-
-📧 support@abcphonicskids.com
-🔒 https://ltthuc1989.github.io/phonics-kids/
+👨‍👩‍👧 GRÁTIS E SEGURO PARA CRIANÇAS
+✓ Todas as lições são grátis. O app mostra anúncios e precisa de conexão com a internet
+✓ Compre "Remover anúncios" uma única vez: sem mais anúncios, e as lições baixadas funcionam offline
+✓ Os anúncios são limitados a conteúdo com classificação livre para todas as idades
+✓ As compras são protegidas por uma verificação para os pais
+✓ Sem cadastro, sem e-mail, sem conta
 ```
-
-## Target keywords
-
-| Tier | Keyword | Target |
-|---|---|---|
-| 1 | `inglês para crianças` | Top 30 |
-| 1 | `aprender a ler inglês` | Top 30 |
-| 2 | `phonics crianças` | Top 5 ⭐ |
-| 3 | `inglês para bebê` | Top 10 |

@@ -1,57 +1,71 @@
-# Play Store / App Store Listing — Japan (ja-JP)
+# Play Store Listing — ja-JP
 
-> 🛑 **STALE — DO NOT SHIP (audit 2026-08-17).** Written for Mốc 1. Now wrong on three
-> counts: Level 2 has shipped (16 stories, not 8), "488+ words" counted unshipped levels
-> L3–L5, and in-app purchases are live (`MONETIZATION_ENABLED = true`). Per the EN+VN
-> locale scope, this file is not being retranslated yet. Rewrite from
-> `../en-US/listing.md` before submitting this locale.
+Written by translate-verify from `docs/i18n/store-source.json`.
 
-⚠️ **Mốc 1 strategy**: 100% FREE, NO ADS. Japan iOS-heavy.
-
-## App title (~22 chars)
+## App title (26/30 chars)
 
 ```
-Phonics Kids: 子供 英語学習
+ABC Phonics 幼児・子供の英語フォニックス
 ```
 
-## Short description (~75 chars)
+## Short description (37/80 chars)
 
 ```
-子供向けフォニックス — 488+単語、8話、6ミニゲーム 無料 ✨
+音をひとつずつ学んで、英語を読む力を育てます。3歳から8歳向け、お話40話
 ```
 
-## Long description (~800 chars)
+## Long description (1509/4000 chars)
 
 ```
-Phonics Kids — フォニックスで英語を学ぼう。488+単語、8話、6ミニゲーム、3-8歳のお子様向け。
+ABC Phonics Kidsは、3歳から8歳のお子さまが、音をひとつずつ学びながら英語の読み方を身につけるアプリです。レッスンはすべて無料。5つのレベル、488語以上の単語、40話のお話、6種類のミニゲームが入っています。
 
-Phonics Kidsは、3-8歳のお子様が実証されたフォニックス手法で英語を読めるようになるアプリです。アルファベットA-Zをマスターし、文字の音をブレンドし、8つの物語を読みます — 各物語の後に6つの楽しいミニゲームで学習を強化します。
+英語を読む第一歩は、つづりの暗記ではなく「音」です。ABC Phonics Kidsでは、まず文字ごとの音を学び、次にその音をつなげて単語を読みます。イギリスやアメリカの学校で読み方を教えるときと同じやり方です。目標は、初めて見る単語でも、先に誰かに読んでもらわずに自分で読めるようになること。幼児から小学一年生くらいまでのお子さま向けで、英語が母語でも外国語でも使えます。
 
-🌟 お子様が学ぶこと
-✓ ネイティブ発音音声付きアルファベットA-Z
-✓ 音声付き英単語488以上
-✓ 8つの物語 — ナレーターが読むと単語が光ります
-✓ 精度スコアリング付きスマート文字なぞり
+🌟 学べること
+✓ 全5レベル。AからZまでの文字から、televisionのような単語まで進みます
+✓ 488語以上の単語を、すべて音声で聞けます
+✓ 40話のお話。読み上げに合わせて単語が光ります
 
-🎮 1ユニットあたり6ミニゲーム
+📖 レベル1：アルファベット
+✓ AからZまでの26文字すべて
+✓ ABCの歌だけで終わらず、文字ごとの音を学びます
+✓ 文字をなぞって書くと、アプリが一画ずつ確認します
+✓ 習ったばかりの文字で作った8話のお話
+
+📖 レベル2：短い母音
+✓ catのa、bedのe、bigのi、hotのo、cupのu
+✓ 音を声に出して、つなげて読みます：c - a - t、cat
+✓ 一文字だけ変えて、仲間の単語をまとめて読みます：cat, hat, bat, mat
+✓ 「c」だけでなく、「cat」と単語全体をなぞって書きます
+✓ 新しいお話が8話。出てくる単語はすべて学習済みです
+
+📖 レベル3：長い母音
+✓ もう少し長い単語を読みます：cake, home, happy, blue, moon
+✓ 同じ音でも、つづりはいろいろ。rainもdayも正しく読めるようになります
+✓ 24レッスンで新しい単語を96語
+✓ 新しいお話が8話。お子さまが自分で読みます
+
+📖 レベル4：子音の組み合わせ
+✓ 少し難しい単語を読みます：frog, snake, fish, three, splash
+✓ 24レッスンで新しい単語を96語
+✓ 新しいお話が8話
+
+📖 レベル5：文字の組み合わせ
+✓ 長い単語を読みます：banana, umbrella, television
+✓ knifeやwriteのように、発音しない文字がある単語も読みます。発音しない文字は薄い色で表示するので、見分けやすくなっています
+✓ 24レッスンで新しい単語を96語
+✓ 新しいお話が8話
+
+🎮 どのユニットにも6つのミニゲーム
 Bubble Pop • Memory Match • Fill Letter • Pick Word • Spell Letters • Drag Words
 
-📚 フォニックス手法
-シンセティックフォニックス — イギリスのNational CurriculumとアメリカのCommon Core学校で採用。
+📚 学び方
+音をひとつずつ、前のステップで学んだことの上に積み重ねていきます。文字ごとの音を学んだら、その音をつなげて単語を読みます。単語を形で丸暗記することはなく、どの単語も音を手がかりに読みます。イギリスやアメリカの学校でも、読み方を教えるのにフォニックスを使っています。
 
-👨‍👩‍👧 お子様に安全
-✓ 100% COPPA準拠 — 個人情報を収集しません
-✓ 登録不要、メール不要、アカウント不要
-✓ 完全に広告なし
-
-📧 support@abcphonicskids.com
-🔒 https://ltthuc1989.github.io/phonics-kids/
+👨‍👩‍👧 無料で、お子さまも安心
+✓ レッスンはすべて無料です。アプリには広告が表示され、インターネット接続が必要です
+✓ 「広告を削除」を一度購入すると、広告がなくなり、ダウンロードしたレッスンをオフラインで使えます
+✓ 広告は、全年齢対象の内容に限定しています
+✓ 購入の前に、保護者の確認があります
+✓ 会員登録、メールアドレス、アカウントは不要です
 ```
-
-## Target keywords
-
-| Tier | Keyword | English | Target |
-|---|---|---|---|
-| 1 | `子供 英語` | Kids English | Top 50 |
-| 2 | `フォニックス 子供` | Phonics kids | Top 10 ⭐ |
-| 3 | `子供 英語 無料` | Kids English free | Top 20 |

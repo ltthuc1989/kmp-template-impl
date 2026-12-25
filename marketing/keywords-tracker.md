@@ -26,7 +26,7 @@ Track keyword ranks per locale. Update mỗi thứ Hai sau launch.
 
 ---
 
-## 🇮🇩 Indonesia (id-ID)
+## 🇮🇩 Indonesia (id)
 
 | Keyword | W1 | W2 | W4 | W8 | W12 | Target |
 |---|---|---|---|---|---|---|
@@ -37,6 +37,8 @@ Track keyword ranks per locale. Update mỗi thứ Hai sau launch.
 | `belajar membaca bahasa inggris` | | | | | | Top 20 |
 | `bahasa inggris balita` | | | | | | Top 10 |
 | `belajar inggris anak tk` | | | | | | Top 10 |
+| `belajar membaca` | | | | | | |
+| `game bahasa inggris` | | | | | | |
 
 ---
 
@@ -135,3 +137,26 @@ If any of these are NR after 14 days, troubleshoot:
 2. Check short description references "phonics" + locale word for "kids"
 3. Check first screenshot text overlay includes keyword
 4. If still NR after 30 days → competitor brand may be cannibalizing → switch to long-tail `học phonics tiếng anh miễn phí` style
+
+---
+
+## Arabic (ar): Egypt, Saudi Arabia
+
+Từ thấy trong tên app đứng đầu khi tìm trên Play (2026-12), bằng chứng yếu, chưa có số lượng tìm.
+
+| Keyword | W1 | W2 | W4 | W8 | W12 | Target |
+|---|---|---|---|---|---|---|
+| `تعليم الإنجليزية للأطفال` | | | | | | |
+| `انجليزي اطفال` | | | | | | |
+| `تعلم الحروف الانجليزية للاطفال` | | | | | | |
+
+---
+
+## Spanish (es-419, es-ES)
+
+Cùng nguồn và cùng giới hạn như mục Arabic.
+
+| Keyword | W1 | W2 | W4 | W8 | W12 | Target |
+|---|---|---|---|---|---|---|
+| `inglés para niños` | | | | | | |
+| `aprender a leer en inglés` | | | | | | |

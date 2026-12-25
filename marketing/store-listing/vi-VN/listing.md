@@ -1,5 +1,10 @@
 # Play Store Listing — Vietnam (vi-VN) — PRIMARY MARKET
 
+🚨 **Bản dành cho đợt có quảng cáo (2026-12-24). Chỉ đăng cùng lúc với bản app có quảng cáo.**
+Mọi bài miễn phí kèm quảng cáo; mua một lần để bỏ quảng cáo và học offline bài đã tải. Ghi chú
+cũ bên dưới còn nhắc `không quảng cáo`, mua từng level hay học offline vô điều kiện thì bản
+này thay thế.
+
 ⚠️ **Bản nháp Mốc 4 — thêm Level 4 và Level 5.** So với [live.md](live.md) trước khi paste
 vào Play Console. Refresh snapshot trước: `python3 marketing/store-listing/fetch-live.py vi-VN`.
 
@@ -59,10 +64,10 @@ là `ABC Phonics Kids`, không cần build lại. Các locale khác cũng giữ 
 ⚠️ **Vừa đúng 30/30 ký tự, không còn dư chỗ nào.** Thêm bất cứ thứ gì cũng bị Play từ chối;
 muốn sửa thì phải bớt chỗ khác trước.
 
-## Short description (55 chars) — ĐỔI (24 → 40 truyện)
+## Short description (60 chars) — ĐỔI (24 → 40 truyện)
 
 ```
-Học đọc tiếng Anh cho bé 3-8 — bắt đầu từ âm, 40 truyện
+Học đọc tiếng Anh cho bé 3-8 tuổi — bắt đầu từ âm, 40 truyện
 ```
 
 Bỏ chữ `phonics` ở đây vì tên app đã mang sẵn, mà Play index tên app chung với short
@@ -72,9 +77,9 @@ description. `bắt đầu từ âm` nói đúng thứ app làm, bằng chữ ph
 ## Long description
 
 ```
-Phonics Kids — bé 3-8 tuổi học đọc tiếng Anh, từng âm một. Không quảng cáo. 5 level, 488+ từ, 40 truyện, 6 mini-game.
+ABC Phonics Kids — bé 3-8 tuổi học đọc tiếng Anh, từng âm một. Mọi bài học đều miễn phí. 5 level, 488+ từ, 40 truyện, 6 mini-game.
 
-Đọc tiếng Anh bắt đầu từ âm, không phải từ mặt chữ. Phonics Kids dạy bé âm của từng chữ cái, rồi dạy cách ghép các âm đó lại thành từ — đúng cách trường học ở Anh và Mỹ đang dạy. Đích đến là bé tự đọc được một từ chưa ai đọc cho nghe bao giờ.
+Đọc tiếng Anh bắt đầu từ âm, không phải từ mặt chữ. ABC Phonics Kids dạy bé âm của từng chữ cái, rồi dạy cách ghép các âm đó lại thành từ — đúng cách trường học ở Anh và Mỹ đang dạy. Đích đến là bé tự đọc được một từ chưa ai đọc cho nghe bao giờ.
 
 🌟 BÉ HỌC GÌ
 ✓ 5 level — từ A đến Z cho tới những từ dài như television
@@ -107,7 +112,7 @@ Phonics Kids — bé 3-8 tuổi học đọc tiếng Anh, từng âm một. Khô
 
 📖 LEVEL 5: CHỮ GHÉP VÀ TỪ DÀI
 ✓ Bé đọc được từ dài: banana, umbrella, television
-✓ Âm câm như k trong knife, w trong write — app in mờ để bé dễ nhận ra
+✓ Chữ câm như k trong knife, w trong write — app tô màu nhạt hơn để bé dễ nhận ra
 ✓ 96 từ mới trong 24 bài học
 ✓ 8 truyện mới
 
@@ -115,13 +120,14 @@ Phonics Kids — bé 3-8 tuổi học đọc tiếng Anh, từng âm một. Khô
 Bong Bóng Vỡ • Lật Thẻ Memory • Điền Chữ • Chọn Từ • Ghép Chữ • Kéo Thả Từ
 
 📚 DẠY THEO CÁCH NÀO
-Giống hệt cách bé đánh vần tiếng Việt — "bờ - a - ba" — chỉ khác là ghép vần bằng âm tiếng Anh. Bé học từng chữ đọc ra tiếng gì, rồi ghép vần lại thành từ. Không học thuộc mặt chữ; từ nào bé cũng tự ghép ra được. Đây là cách dạy phonics tiếng Anh của chương trình Anh (UK National Curriculum) và Mỹ (US Common Core).
+Giống hệt cách bé đánh vần tiếng Việt — "bờ - a - ba" — chỉ khác là ghép vần bằng âm tiếng Anh. Bé học từng chữ đọc ra tiếng gì, rồi ghép vần lại thành từ. Không học thuộc mặt chữ; từ nào bé cũng ghép âm để đọc. Trường học ở Anh và Mỹ cũng dạy đọc bằng phonics.
 
-👨‍👩‍👧 AN TOÀN CHO TRẺ EM
-✓ Không quảng cáo — không banner, không video, không bao giờ
+👨‍👩‍👧 MIỄN PHÍ VÀ AN TOÀN CHO TRẺ EM
+✓ Mọi bài học đều miễn phí. App có quảng cáo và cần kết nối internet
+✓ Mua "Bỏ quảng cáo" một lần: hết quảng cáo, bài đã tải về học được khi không có mạng
+✓ Quảng cáo chỉ giới hạn ở nội dung dành cho mọi lứa tuổi
+✓ Muốn mua phải qua bước xác nhận của bố mẹ
 ✓ Không cần đăng ký, không email, không tài khoản
-✓ Không thu thập thông tin cá nhân (COPPA)
-✓ Học offline sau khi tải level về
 ```
 
 ## Vì sao từng mục đổi
@@ -203,7 +209,7 @@ hai locale dùng chung một bộ claim và cùng một bộ từ ví dụ.
 | chữ câm in nhạt (L5) | `SILENT_ALPHA = 0.4f` trong `step/vowelblend/ClusterBlendContent.kt` (bước ghép âm L5 U7) |
 | 96 từ, 24 bài (L3, L4, L5) | 8 unit × 3 bài, 96 từ unique mỗi level |
 | L4, L5 mua được | `SubscriptionPlan.kt:27-28` → `phonics_level_4`, `phonics_level_5` |
-| không quảng cáo | `gradle/libs.versions.toml` không còn AdMob/AppLovin; store không có badge |
+| quảng cáo giới hạn cho mọi lứa tuổi | `composeApp/src/androidMain/.../ads/AdsInitializer.kt` — gắn nhãn trẻ em, mức tối đa G |
 
 **Số liệu không còn dùng trong bài** (giữ lại phòng khi cần): 25 họ vần ở L2; 18 kiểu viết
 nguyên âm dài ở L3 (4 split digraph + 14 cặp nguyên âm).
@@ -211,22 +217,23 @@ nguyên âm dài ở L3 (4 split digraph + 14 cặp nguyên âm).
 ## Tuyệt đối KHÔNG claim
 
 - ❌ "100% miễn phí" / "không có mua trong ứng dụng" — IAP đã live, store có badge.
-- ❌ Nói trống "học offline" — phải tải audio từng level trước.
+- ❌ "Không quảng cáo" mà không nói phải mua gói bỏ quảng cáo.
+- ❌ "Không thu thập dữ liệu" — app có Analytics, Crashlytics và AdMob.
+- ❌ Nói trống "học offline" — phải mua gói bỏ quảng cáo và đã tải bài.
 - ❌ "từ nào cũng có tranh" — 82/96 từ L3 chỉ có emoji, chỉ 14 từ có ảnh WebP.
 - ❌ "chữ câm nào cũng in nhạt" ở mọi màn — chỉ có ở bước ghép âm Level 5.
 - ⚠️ "488+ từ" giữ theo quyết định của chủ app; unique là 426.
 
 ## Action items
 
-- [x] Đã gỡ ads khỏi code (AdMob + AppLovin)
-- [x] Data Safety: Contains ads = No (đã verify trên live)
+- [ ] Play Console: khai Contains ads = Yes và khai lại Data safety, cùng đợt với bản này
 - [x] Pricing: Free + in-app purchases (đã verify trên live)
 - [x] Bản Mốc 3 (L2 + L3 + viết lại) đã lên live — verify 2026-10-04
 - [ ] Paste bản này vào Play Console → vi-VN (thêm L4 + L5, 40 truyện)
 - [ ] Chạy lại `fetch-live.py` sau khi publish để re-baseline `live.md`
 - [ ] Chụp lại screenshot — thêm ít nhất 1 màn Level 4/5
 - [ ] Kiểm tra feature graphic có in cứng "24 truyện" / "8 truyện" không
-- [ ] `phonics_level_4`, `phonics_level_5` phải live + có giá trên Play Console
+- [ ] Gói bỏ quảng cáo phải live + có giá trên Play Console
 - [x] Chốt tiêu đề riêng cho vi-VN: `ABC Phonics - Tiếng Anh Trẻ Em` (2026-09-02)
 - [ ] Đặt tên này ở Play Console → vi-VN → App name (KHÔNG đổi ở locale khác)
 - [ ] Sau khi đổi tên, theo dõi thứ hạng `tiếng anh trẻ em` và `tiếng anh cho bé` ~2 tuần —

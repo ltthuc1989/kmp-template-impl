@@ -1,0 +1,230 @@
+{
+ "source_strings": "core/resource/src/commonMain/composeResources/values/strings.xml",
+ "strings_out": "core/resource/src/commonMain/composeResources/values-{dir}/strings.xml",
+ "listing_out": "marketing/store-listing/{play}/listing.md",
+ "keys": "docs/i18n/keys.json",
+ "store_source": "docs/i18n/store-source.json",
+ "locales": {
+  "en": {
+   "dirs": [],
+   "play": [
+    "en-US"
+   ]
+  },
+  "vi": {
+   "dirs": [
+    "vi"
+   ],
+   "play": [
+    "vi-VN"
+   ]
+  },
+  "id": {
+   "dirs": [
+    "id",
+    "in"
+   ],
+   "play": [
+    "id"
+   ]
+  },
+  "ms": {
+   "dirs": [
+    "ms"
+   ],
+   "play": [
+    "ms"
+   ]
+  },
+  "ar": {
+   "dirs": [
+    "ar"
+   ],
+   "play": [
+    "ar"
+   ]
+  },
+  "ur": {
+   "dirs": [
+    "ur"
+   ],
+   "play": [
+    "ur"
+   ]
+  },
+  "hi": {
+   "dirs": [
+    "hi"
+   ],
+   "play": [
+    "hi-IN"
+   ]
+  },
+  "bn": {
+   "dirs": [
+    "bn"
+   ],
+   "play": [
+    "bn-BD"
+   ]
+  },
+  "th": {
+   "dirs": [
+    "th"
+   ],
+   "play": [
+    "th"
+   ]
+  },
+  "ko": {
+   "dirs": [
+    "ko"
+   ],
+   "play": [
+    "ko-KR"
+   ]
+  },
+  "ja": {
+   "dirs": [
+    "ja"
+   ],
+   "play": [
+    "ja-JP"
+   ]
+  },
+  "zh-TW": {
+   "dirs": [
+    "zh-rTW"
+   ],
+   "play": [
+    "zh-TW"
+   ]
+  },
+  "tr": {
+   "dirs": [
+    "tr"
+   ],
+   "play": [
+    "tr-TR"
+   ]
+  },
+  "ru": {
+   "dirs": [
+    "ru"
+   ],
+   "play": [
+    "ru-RU"
+   ]
+  },
+  "uk": {
+   "dirs": [
+    "uk"
+   ],
+   "play": [
+    "uk"
+   ]
+  },
+  "pl": {
+   "dirs": [
+    "pl"
+   ],
+   "play": [
+    "pl-PL"
+   ]
+  },
+  "ro": {
+   "dirs": [
+    "ro"
+   ],
+   "play": [
+    "ro"
+   ]
+  },
+  "de": {
+   "dirs": [
+    "de"
+   ],
+   "play": [
+    "de-DE"
+   ]
+  },
+  "fr": {
+   "dirs": [
+    "fr"
+   ],
+   "play": [
+    "fr-FR"
+   ]
+  },
+  "it": {
+   "dirs": [
+    "it"
+   ],
+   "play": [
+    "it-IT"
+   ]
+  },
+  "es": {
+   "dirs": [
+    "es"
+   ],
+   "play": [
+    "es-419",
+    "es-ES"
+   ]
+  },
+  "pt": {
+   "dirs": [
+    "pt"
+   ],
+   "play": [
+    "pt-BR"
+   ]
+  },
+  "fil": {
+   "dirs": [
+    "fil"
+   ],
+   "play": [
+    "fil"
+   ]
+  }
+ },
+ "keep": [
+  "ABC Phonics Kids",
+  "c - a - t",
+  "cat, hat, bat, mat",
+  "cake, home, happy, blue, moon",
+  "frog, snake, fish, three, splash",
+  "banana, umbrella, television",
+  "knife",
+  "write"
+ ],
+ "title_free": true,
+ "identical_ok": [
+  "setting_general",
+  "digit_word_0",
+  "digit_word_6"
+ ],
+ "banned": {
+  "*": [
+   "no ads, ever",
+   "ad-free",
+   "100 ?%"
+  ],
+  "vi": [
+   "không bao giờ",
+   "không thu thập",
+   "không banner"
+  ]
+ },
+ "glossary": {},
+ "same_term": {
+  "setting_remove_ads_title": [
+   "app:no_internet_offline_hint",
+   "app:paywall_remove_ads_title",
+   "app:setting_remove_ads_buy",
+   "store:long"
+  ]
+ }
+}

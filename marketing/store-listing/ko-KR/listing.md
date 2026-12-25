@@ -1,57 +1,71 @@
-# Play Store Listing — Korea (ko-KR)
+# Play Store Listing — ko-KR
 
-> 🛑 **STALE — DO NOT SHIP (audit 2026-08-17).** Written for Mốc 1. Now wrong on three
-> counts: Level 2 has shipped (16 stories, not 8), "488+ words" counted unshipped levels
-> L3–L5, and in-app purchases are live (`MONETIZATION_ENABLED = true`). Per the EN+VN
-> locale scope, this file is not being retranslated yet. Rewrite from
-> `../en-US/listing.md` before submitting this locale.
+Written by translate-verify from `docs/i18n/store-source.json`.
 
-⚠️ **Mốc 1 strategy**: 100% FREE, NO ADS.
-
-## App title (~19 chars)
+## App title (25/30 chars)
 
 ```
-Phonics Kids: 유아 영어
+ABC Phonics: 파닉스 유아 영어 읽기
 ```
 
-## Short description (~75 chars)
+## Short description (44/80 chars)
 
 ```
-유아 영어 파닉스 — 488+ 단어, 8개 이야기, 6 미니게임 무료 ✨
+소리 하나씩 차근차근 배우는 영어 읽기. 3~8세 어린이 파닉스, 이야기 40편
 ```
 
-## Long description (~780 chars)
+## Long description (1706/4000 chars)
 
 ```
-Phonics Kids — 파닉스로 영어 읽기 학습. 488+ 단어, 8개 이야기, 6 미니게임. 3-8세 어린이용.
+ABC Phonics Kids는 3~8세 어린이가 소리를 하나씩 익히며 영어 읽기를 배우는 앱입니다. 모든 레슨이 무료입니다. 레벨 5개, 단어 488개 이상, 이야기 40편, 미니게임 6개가 들어 있습니다.
 
-Phonics Kids는 3-8세 어린이가 검증된 파닉스 방법으로 영어 읽기를 배우도록 돕습니다. 알파벳 A-Z를 마스터하고, 글자 소리를 합성하며, 8개의 짧은 이야기를 읽습니다 — 각 이야기 후 6개의 재미있는 미니게임으로 학습을 강화합니다.
+영어 읽기는 철자가 아니라 소리에서 시작합니다. ABC Phonics Kids는 글자마다 어떤 소리가 나는지 먼저 가르치고, 그 소리를 합쳐 단어로 읽는 법을 알려 줍니다. 영국과 미국의 학교에서 읽기를 가르치는 방식입니다. 목표는 누가 먼저 읽어 주지 않아도 아이가 처음 보는 단어를 스스로 읽는 것입니다. 어린이집과 유치원에 다니는 아이, 초등학교에 갓 입학한 아이를 위해 만들었습니다. 영어가 모국어인 아이도, 외국어로 배우는 아이도 함께할 수 있습니다.
 
-🌟 어린이가 배우는 내용
-✓ 원어민 발음 오디오의 알파벳 A-Z
-✓ 오디오가 있는 영어 어휘 488+ 단어
-✓ 8개 이야기 — 내레이터가 읽을 때 단어가 빛납니다
-✓ 정확도 점수가 있는 스마트 글자 따라쓰기
+🌟 아이가 배우는 내용
+✓ 레벨 5개: A부터 Z까지, 나아가 television 같은 단어까지
+✓ 단어 488개 이상, 모든 단어를 소리로 들려줍니다
+✓ 이야기 40편, 읽어 주는 순서에 맞춰 단어가 하나씩 강조됩니다
 
-🎮 유닛당 6 미니게임
+📖 레벨 1: 알파벳
+✓ A부터 Z까지 알파벳 26자 전체
+✓ ABC 노래에 그치지 않고 글자마다 나는 소리를 배웁니다
+✓ 아이가 글자를 따라 쓰면 앱이 획을 하나하나 확인합니다
+✓ 방금 배운 글자로 만든 이야기 8편
+
+📖 레벨 2: 단모음
+✓ cat의 a, bed의 e, big의 i, hot의 o, cup의 u
+✓ 소리를 하나씩 말한 뒤 합쳐서 소리 내어 읽습니다: c - a - t, cat
+✓ 글자 하나만 바꿔 가며 비슷한 단어를 모두 읽습니다: cat, hat, bat, mat
+✓ 글자 ‘c’ 하나가 아니라 단어 ‘cat’ 전체를 따라 씁니다
+✓ 모두 이미 배운 단어로만 만든 새 이야기 8편
+
+📖 레벨 3: 장모음
+✓ 더 긴 단어를 읽습니다: cake, home, happy, blue, moon
+✓ 소리는 같아도 철자는 여러 가지입니다. rain도 day도 바르게 읽습니다
+✓ 레슨 24개, 새 단어 96개
+✓ 아이가 스스로 읽는 새 이야기 8편
+
+📖 레벨 4: 연속자음과 이중자음
+✓ 조금 더 까다로운 단어를 읽습니다: frog, snake, fish, three, splash
+✓ 레슨 24개, 새 단어 96개
+✓ 새 이야기 8편
+
+📖 레벨 5: 글자 조합
+✓ 긴 단어를 읽습니다: banana, umbrella, television
+✓ knife, write처럼 소리 나지 않는 글자가 있는 단어도 배웁니다. 앱이 그 글자를 옅은 색으로 보여 주어 읽기 쉽습니다
+✓ 레슨 24개, 새 단어 96개
+✓ 새 이야기 8편
+
+🎮 유닛마다 미니게임 6개
 Bubble Pop • Memory Match • Fill Letter • Pick Word • Spell Letters • Drag Words
 
-📚 파닉스 방법
-신써틱 파닉스 — 영국 National Curriculum과 미국 Common Core 학교에서 사용.
+📚 이렇게 가르칩니다
+한 번에 소리 하나씩, 앞에서 배운 내용 위에 차근차근 쌓아 갑니다. 글자마다 나는 소리를 배우고, 그 소리를 합쳐 단어를 읽습니다. 단어를 모양으로 외우지 않고 하나하나 소리로 풀어서 읽습니다. 영국과 미국의 학교에서도 파닉스로 읽기를 가르칩니다.
 
-👨‍👩‍👧 어린이에게 안전
-✓ 100% COPPA 준수 — 개인정보 수집 없음
-✓ 가입 불필요, 이메일 불필요, 계정 불필요
-✓ 완전히 광고 없음
-
-📧 support@abcphonicskids.com
-🔒 https://ltthuc1989.github.io/phonics-kids/
+👨‍👩‍👧 무료로, 아이에게 안전하게
+✓ 모든 레슨이 무료입니다. 앱에 광고가 표시되며 인터넷 연결이 필요합니다
+✓ ‘광고 제거’를 한 번 구매하면 광고가 더 이상 나오지 않고, 다운로드한 레슨을 오프라인으로 이용할 수 있습니다
+✓ 광고는 전체 이용가 등급의 콘텐츠로 제한됩니다
+✓ 구매하려면 보호자 확인을 거쳐야 합니다
+✓ 회원가입도, 이메일도, 계정도 필요 없습니다
 ```
-
-## Target keywords
-
-| Tier | Keyword | English | Target |
-|---|---|---|---|
-| 1 | `유아 영어` | Toddler English | Top 50 |
-| 2 | `파닉스 어린이` | Phonics kids | Top 20 ⭐ |
-| 3 | `어린이 영어 앱` | Kids English app | Top 20 |
