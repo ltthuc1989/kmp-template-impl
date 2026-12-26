@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,6 +22,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -42,6 +45,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -68,7 +73,8 @@ import org.jetbrains.compose.resources.stringResource
  * Close + Next are plain icons (no circle background); Next pulses once on disabled → enabled.
  *
  * The shared banner ad sits right under row 1, so every step screen gets it from here. Game
- * screens pass `showBanner = false`: AdMob advises against banners on game-play screens.
+ * screens pass `showBanner = false`: AdMob advises against banners on game-play screens. Short
+ * screens drop it too (see [bannerFits]).
  */
 @Composable
 internal fun StepHeader(
@@ -83,6 +89,8 @@ internal fun StepHeader(
     showGuideText: Boolean = false,
     showSegments: Boolean = true,
     showBanner: Boolean = true,
+    // Raise it on a screen whose fixed content is taller than the usual step.
+    bannerMinHeight: Dp = BANNER_MIN_WINDOW_HEIGHT_DP.dp,
     guideTrailing: (@Composable () -> Unit)? = null,
 ) {
     val showGuideRow = (showGuideText && guideText.isNotEmpty()) || guideTrailing != null
@@ -120,7 +128,9 @@ internal fun StepHeader(
             }
         }
         // Padding goes on the banner itself, so the gap disappears with it (Remove ads owned).
-        if (showBanner) SharedBannerAd(Modifier.padding(bottom = BANNER_BOTTOM_GAP_DP.dp))
+        if (showBanner && bannerFits(usableWindowHeight(), bannerMinHeight)) {
+            SharedBannerAd(Modifier.padding(top = BANNER_TOP_GAP_DP.dp, bottom = BANNER_BOTTOM_GAP_DP.dp))
+        }
         if (showGuideRow) {
             Row(
                 modifier = Modifier
@@ -576,8 +586,32 @@ internal fun StepContinueButton(
     }
 }
 
+/** Window height left for the app once the status and navigation bars are taken out. */
+@Composable
+private fun usableWindowHeight(): Dp {
+    val window = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val bars = WindowInsets.systemBars.asPaddingValues()
+    return window - bars.calculateTopPadding() - bars.calculateBottomPadding()
+}
+
 /**
- * Space under the banner, so a child reaching for the speaker button doesn't hit the ad. The
- * button is 48dp and its [PulseRings] grow to 1.9x, reaching ~22dp above it.
+ * Is the screen tall enough for the banner and its gaps (106dp together) on top of the lesson?
+ * On shorter ones they would push the last row of cards out of view and squeeze the tracing
+ * canvas, so the lesson keeps the space and shows no ad.
  */
-private const val BANNER_BOTTOM_GAP_DP = 24
+internal fun bannerFits(usableHeight: Dp, minHeight: Dp = BANNER_MIN_WINDOW_HEIGHT_DP.dp): Boolean =
+    usableHeight >= minHeight
+
+private const val BANNER_MIN_WINDOW_HEIGHT_DP = 720
+
+/**
+ * Space above the banner, on top of row 1's own padding: 24dp from the Close button's touch area
+ * and 20dp from the progress segments', so a tap that slips down doesn't open the ad.
+ */
+private const val BANNER_TOP_GAP_DP = 16
+
+/**
+ * Space under the banner, so a child tapping or dragging near the top of the lesson doesn't hit
+ * the ad. Also clears the speaker button's [PulseRings], which reach ~22dp above it.
+ */
+private const val BANNER_BOTTOM_GAP_DP = 40

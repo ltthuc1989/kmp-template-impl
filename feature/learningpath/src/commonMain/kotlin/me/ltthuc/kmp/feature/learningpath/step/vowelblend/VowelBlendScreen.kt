@@ -629,6 +629,7 @@ internal fun VowelBlendScaffold(
                 onClose = onClose,
                 onStepJump = onStepJump,
                 stepSegments = stepSegments,
+                bannerMinHeight = BLEND_BANNER_MIN_HEIGHT_DP.dp,
             )
         },
         bottomBar = {
@@ -1004,6 +1005,11 @@ private const val FILL_MS = 550
 private const val RESULT_HOLD_MS = 450L
 private const val WORD_MS = 900L
 private const val REPLAY_POP_MS = 320L
+/**
+ * Letter, equation panel and picture card are all fixed height: with the banner on top they need
+ * ~795dp on a 411dp-wide phone. Below that the page dots under the picture were cut off.
+ */
+private const val BLEND_BANNER_MIN_HEIGHT_DP = 800
 internal const val CARD_TEXT_SP = 30
 internal const val CARD_ACTIVE_SCALE = 1.15f
 internal const val CARD_CHAR_WIDTH_DP = 24
